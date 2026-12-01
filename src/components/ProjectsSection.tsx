@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { portfolioData } from "@/data/portfolioData";
 import { BentoSectionHeader } from "@/components/ui/BentoCard";
+import { InteractiveDarkCard } from "@/components/ui/InteractiveDarkCard";
 import { ArrowUpRight, ChevronDown, ChevronUp } from "lucide-react";
 
 export default function ProjectsSection() {
@@ -60,48 +61,53 @@ export default function ProjectsSection() {
             <Link
               key={project.id}
               href={`/projects/${project.id}`}
-              className="rounded-3xl sm:rounded-[32px] overflow-hidden border border-slate-200/90 bg-white shadow-xs hover:shadow-xl hover:border-slate-300 transition-all duration-300 flex flex-col group cursor-pointer"
+              className="block h-full cursor-pointer"
             >
-              {/* Showcase Image Stage */}
-              <div
-                className={`h-[220px] xs:h-[260px] sm:h-[320px] md:h-[380px] ${canvasBg} flex items-center justify-center p-4 sm:p-8 relative overflow-hidden`}
+              <InteractiveDarkCard
+                tiltMax={3.5}
+                className="!p-0 rounded-3xl sm:rounded-[32px] h-full"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={encodeURI(project.image || "/Projects-SS/qwen-fine-tuning.png")}
-                  alt={project.title}
-                  onError={(e) => {
-                    const target = e.currentTarget;
-                    if (!target.src.includes("Qwen%20Fine-Tuning.png")) {
-                      target.src = "/Projects-SS/Qwen%20Fine-Tuning.png";
-                    }
-                  }}
-                  className="max-h-full max-w-full object-contain rounded-xl sm:rounded-2xl shadow-md group-hover:scale-[1.025] transition-transform duration-500 ease-out"
-                />
-              </div>
-
-              {/* Bottom Metadata Bar */}
-              <div className="p-5 sm:p-8 flex flex-col justify-between gap-3 sm:gap-4 bg-white flex-1">
-                <div className="space-y-1 sm:space-y-2">
-                  <h3 className="text-lg sm:text-2xl font-bold text-slate-900 font-sora tracking-tight group-hover:text-black transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-500 font-sans leading-relaxed line-clamp-1 truncate">
-                    {project.subtitle}
-                  </p>
+                {/* Showcase Image Stage */}
+                <div
+                  className={`h-[220px] xs:h-[260px] sm:h-[320px] md:h-[380px] ${canvasBg} group-hover:bg-white/[0.04] transition-colors duration-300 flex items-center justify-center p-4 sm:p-8 relative overflow-hidden`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={encodeURI(project.image || "/Projects-SS/qwen-fine-tuning.png")}
+                    alt={project.title}
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      if (!target.src.includes("Qwen%20Fine-Tuning.png")) {
+                        target.src = "/Projects-SS/Qwen%20Fine-Tuning.png";
+                      }
+                    }}
+                    className="max-h-full max-w-full object-contain rounded-xl sm:rounded-2xl shadow-md group-hover:scale-[1.025] transition-transform duration-500 ease-out"
+                  />
                 </div>
 
-                <div className="flex items-center justify-between pt-2 border-t border-slate-100">
-                  <span className="inline-flex items-center px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-mono font-medium bg-slate-100 text-slate-700 border border-slate-200/70">
-                    {project.tagLabel || getCategoryLabel(project.category)}
-                  </span>
+                {/* Bottom Metadata Bar */}
+                <div className="p-5 sm:p-8 flex flex-col justify-between gap-3 sm:gap-4 bg-transparent flex-1">
+                  <div className="space-y-1 sm:space-y-2">
+                    <h3 className="text-lg sm:text-2xl font-bold text-slate-900 font-sora tracking-tight group-hover:text-white transition-colors duration-300">
+                      {project.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-500 font-sans leading-relaxed line-clamp-1 truncate group-hover:text-neutral-300 transition-colors duration-300">
+                      {project.subtitle}
+                    </p>
+                  </div>
 
-                  <div className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-slate-800 group-hover:text-black transition-colors">
-                    <span>Details</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <div className="flex items-center justify-between pt-2 border-t border-slate-100 group-hover:border-white/10 transition-colors duration-300">
+                    <span className="inline-flex items-center px-2.5 sm:px-3.5 py-0.5 sm:py-1 rounded-full text-[11px] sm:text-xs font-mono font-medium bg-slate-100 text-slate-700 border border-slate-200/70 group-hover:bg-white/10 group-hover:text-white group-hover:border-white/20 transition-colors duration-300">
+                      {project.tagLabel || getCategoryLabel(project.category)}
+                    </span>
+
+                    <div className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-slate-800 group-hover:text-white transition-colors duration-300">
+                      <span>Details</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </div>
                   </div>
                 </div>
-              </div>
+              </InteractiveDarkCard>
             </Link>
           );
         })}

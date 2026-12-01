@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import { portfolioData } from "@/data/portfolioData";
-import { BentoCard, BentoSectionHeader } from "@/components/ui/BentoCard";
+import { BentoSectionHeader } from "@/components/ui/BentoCard";
+import { InteractiveDarkCard } from "@/components/ui/InteractiveDarkCard";
 import { Copy, Check, ArrowUpRight } from "lucide-react";
 
 export default function ContactSection() {
@@ -24,28 +25,27 @@ export default function ContactSection() {
         description="I'm always open to discussing new opportunities, technical collaborations, or impactful engineering challenges. Feel free to reach out directly."
       />
 
-      {/* Main Unified Contact Card with Hover Bokeh Background */}
-      <BentoCard
-        variant="highlight"
-        hoverEffect={true}
-        className="p-7 sm:p-10 flex flex-col gap-6 sm:gap-8 w-full"
+      {/* Main Unified Contact Card with Interactive 3D Dark Inversion */}
+      <InteractiveDarkCard
+        tiltMax={2}
+        className="p-7 sm:p-10 gap-6 sm:gap-8 w-full"
       >
         {/* Card Heading */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200/80 pb-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 sm:mb-8">
           <div>
-            <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 font-sora tracking-tight">
+            <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 group-hover:text-white font-sora tracking-tight transition-colors duration-300">
               Contact Me
             </h3>
-            <p className="text-xs sm:text-sm text-slate-500 font-sans mt-1">
+            <p className="text-xs sm:text-sm text-slate-500 group-hover:text-neutral-300 font-sans mt-1.5 transition-colors duration-300">
               Direct channels to get in touch for engineering roles, technical consultations, or project collaborations.
             </p>
           </div>
         </div>
 
-        {/* 3 Inner Border Cards reflecting the hover effect */}
+        {/* 3 Inner Border Cards inverting cleanly with high contrast */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 w-full">
           {/* Card 1: Email + Copy Icon */}
-          <div className="relative group/inner flex flex-col justify-between p-5 sm:p-6 rounded-2xl border border-slate-200/90 bg-white/40 backdrop-blur-md group-hover:bg-white/60 hover:!bg-white/90 hover:!border-slate-400 hover:shadow-md transition-all duration-300">
+          <div className="relative group/inner flex flex-col justify-between p-5 sm:p-6 rounded-2xl border border-slate-200/90 bg-white/40 backdrop-blur-md group-hover:bg-white/[0.06] group-hover:border-white/15 hover:!bg-white/[0.12] hover:!border-white/30 transition-all duration-300">
             <div className="flex items-center justify-between gap-3 mb-4">
               <div className="w-11 h-11 rounded-xl bg-white border border-slate-200/90 flex items-center justify-center shrink-0 shadow-xs">
                 <svg className="w-5 h-5" viewBox="52 42 88 66" aria-label="Official Gmail">
@@ -59,30 +59,30 @@ export default function ContactSection() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-700 bg-white/80 border border-slate-200 hover:bg-white hover:border-slate-300 active:scale-95 transition-all cursor-pointer shadow-2xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-700 bg-white/80 border border-slate-200 group-hover:bg-white/10 group-hover:border-white/20 group-hover:text-white hover:!bg-white/20 active:scale-95 transition-all cursor-pointer shadow-2xs"
                 aria-label="Copy email address"
                 title="Copy email"
               >
                 {copied ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-emerald-600" />
-                    <span className="text-emerald-700 font-semibold">Copied!</span>
+                    <Check className="w-3.5 h-3.5 text-emerald-600 group-hover:text-emerald-400" />
+                    <span className="text-emerald-700 group-hover:text-emerald-400 font-semibold">Copied!</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3.5 h-3.5 text-slate-500" />
+                    <Copy className="w-3.5 h-3.5 text-slate-500 group-hover:text-neutral-200" />
                     <span>Copy</span>
                   </>
                 )}
               </button>
             </div>
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-0.5">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 group-hover:text-neutral-400 block mb-0.5 transition-colors duration-300">
                 DIRECT EMAIL
               </span>
               <a
                 href={`mailto:${personal.email}`}
-                className="text-sm sm:text-base font-mono font-semibold text-slate-900 hover:text-black transition-colors truncate block"
+                className="text-sm sm:text-base font-mono font-semibold text-slate-900 group-hover:text-white transition-colors duration-300 truncate block"
                 title={personal.email}
               >
                 {personal.email}
@@ -95,7 +95,7 @@ export default function ContactSection() {
             href={personal.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative group/inner flex flex-col justify-between p-5 sm:p-6 rounded-2xl border border-slate-200/90 bg-white/40 backdrop-blur-md group-hover:bg-white/60 hover:!bg-white/90 hover:!border-slate-500 hover:shadow-md transition-all duration-300 cursor-pointer"
+            className="relative group/inner flex flex-col justify-between p-5 sm:p-6 rounded-2xl border border-slate-200/90 bg-white/40 backdrop-blur-md group-hover:bg-white/[0.06] group-hover:border-white/15 hover:!bg-white/[0.12] hover:!border-white/30 transition-all duration-300 cursor-pointer"
           >
             <div className="flex items-center justify-between gap-3 mb-4">
               <div className="w-11 h-11 rounded-xl bg-[#0a66c2] text-white flex items-center justify-center shrink-0 shadow-xs">
@@ -106,18 +106,18 @@ export default function ContactSection() {
                   />
                 </svg>
               </div>
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 group-hover/inner:text-black transition-colors">
+              <div className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 group-hover:text-neutral-300 group-hover/inner:text-white transition-colors duration-300">
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover/inner:translate-x-0.5 group-hover/inner:-translate-y-0.5" />
               </div>
             </div>
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-0.5">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 group-hover:text-neutral-400 block mb-0.5 transition-colors duration-300">
                 PROFESSIONAL NETWORK
               </span>
-              <h4 className="text-sm sm:text-base font-bold text-slate-900 font-sora group-hover/inner:text-black transition-colors">
+              <h4 className="text-sm sm:text-base font-bold text-slate-900 font-sora group-hover:text-white transition-colors duration-300">
                 LinkedIn Connection
               </h4>
-              <span className="text-xs font-mono text-slate-500">
+              <span className="text-xs font-mono text-slate-500 group-hover:text-neutral-300 transition-colors duration-300">
                 Muhammad Azfar
               </span>
             </div>
@@ -128,10 +128,10 @@ export default function ContactSection() {
             href={personal.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative group/inner flex flex-col justify-between p-5 sm:p-6 rounded-2xl border border-slate-200/90 bg-white/40 backdrop-blur-md group-hover:bg-white/60 hover:!bg-white/90 hover:!border-slate-500 hover:shadow-md transition-all duration-300 cursor-pointer"
+            className="relative group/inner flex flex-col justify-between p-5 sm:p-6 rounded-2xl border border-slate-200/90 bg-white/40 backdrop-blur-md group-hover:bg-white/[0.06] group-hover:border-white/15 hover:!bg-white/[0.12] hover:!border-white/30 transition-all duration-300 cursor-pointer"
           >
             <div className="flex items-center justify-between gap-3 mb-4">
-              <div className="w-11 h-11 rounded-xl bg-black text-white flex items-center justify-center shrink-0 shadow-xs">
+              <div className="w-11 h-11 rounded-xl bg-black text-white border border-transparent group-hover:border-white/20 flex items-center justify-center shrink-0 shadow-xs transition-colors duration-300">
                 <svg className="w-5 h-5 fill-white" viewBox="0 0 24 24">
                   <path
                     fillRule="evenodd"
@@ -140,24 +140,24 @@ export default function ContactSection() {
                   />
                 </svg>
               </div>
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 group-hover/inner:text-slate-900 transition-colors">
+              <div className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 group-hover:text-neutral-300 group-hover/inner:text-white transition-colors duration-300">
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover/inner:translate-x-0.5 group-hover/inner:-translate-y-0.5" />
               </div>
             </div>
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-0.5">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 group-hover:text-neutral-400 block mb-0.5 transition-colors duration-300">
                 SOURCE CODE
               </span>
-              <h4 className="text-sm sm:text-base font-bold text-slate-900 font-sora group-hover/inner:text-black transition-colors">
+              <h4 className="text-sm sm:text-base font-bold text-slate-900 font-sora group-hover:text-white transition-colors duration-300">
                 GitHub Profile
               </h4>
-              <span className="text-xs font-mono text-slate-500">
+              <span className="text-xs font-mono text-slate-500 group-hover:text-neutral-300 transition-colors duration-300">
                 @M-Azfar9
               </span>
             </div>
           </a>
         </div>
-      </BentoCard>
+      </InteractiveDarkCard>
     </section>
   );
 }

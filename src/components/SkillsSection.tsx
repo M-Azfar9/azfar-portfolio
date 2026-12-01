@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { BentoCard, BentoSectionHeader } from "@/components/ui/BentoCard";
+import { BentoSectionHeader } from "@/components/ui/BentoCard";
+import { InteractiveDarkCard } from "@/components/ui/InteractiveDarkCard";
 import { SkillIcon } from "@/components/ui/SkillIcon";
 
 export default function SkillsSection() {
@@ -135,9 +136,10 @@ export default function SkillsSection() {
           const duration = skillGroup.items.length * 3.2;
 
           return (
-            <BentoCard
+            <InteractiveDarkCard
               key={idx}
-              className="domain-bento-card relative flex flex-col justify-between p-5 sm:p-8 overflow-hidden group cursor-pointer transition-all duration-300 hover:border-slate-400 hover:shadow-[0_16px_36px_-6px_rgba(15,23,42,0.10)]"
+              tiltMax={4}
+              className="domain-bento-card cursor-pointer h-full"
             >
               {/* Centered Domain Header with Abstract Icon Above Heading */}
               <div className="relative z-10 flex flex-col items-center justify-center text-center pt-2">
@@ -145,18 +147,18 @@ export default function SkillsSection() {
                   <img
                     src={skillGroup.abstractIcon}
                     alt={`${skillGroup.category} abstract icon`}
-                    className="w-full h-full object-contain select-none pointer-events-none"
+                    className="w-full h-full object-contain select-none pointer-events-none group-hover:invert transition-[filter] duration-300"
                     loading="eager"
                   />
                 </div>
 
-                <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-sora tracking-tight group-hover:text-black transition-colors text-center px-1 sm:px-2">
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-sora tracking-tight group-hover:text-white transition-colors duration-300 text-center px-1 sm:px-2">
                   {skillGroup.category}
                 </h3>
               </div>
 
               {/* Smooth Full-Width Horizontal Transition Line Above Marquee */}
-              <div className="relative z-10 w-full h-[1px] bg-slate-200/90 my-5 transition-colors duration-300 group-hover:bg-slate-400/40" />
+              <div className="relative z-10 w-full h-[1px] bg-slate-200/90 my-5 transition-colors duration-300 group-hover:bg-white/15" />
 
               {/* Marquee Window: Individual Pause on Hover (Only This Domain Stops) */}
               <div className="relative z-10 w-full overflow-hidden marquee-mask py-2">
@@ -177,18 +179,18 @@ export default function SkillsSection() {
                       {/* Marquee Item: Large App Icon on Top, Name Below */}
                       <div className="flex flex-col items-center justify-center gap-2 px-5 sm:px-6 shrink-0 select-none group/item">
                         <SkillIcon name={skill} />
-                        <span className="font-sans text-xs sm:text-sm font-semibold text-slate-800 text-center tracking-tight whitespace-nowrap">
+                        <span className="font-sans text-xs sm:text-sm font-semibold text-slate-800 group-hover:text-neutral-200 transition-colors duration-300 text-center tracking-tight whitespace-nowrap">
                           {skill}
                         </span>
                       </div>
 
                       {/* Subtle Vertical Divider Line Between Skills */}
-                      <div className="h-10 w-[1px] bg-slate-200/90 shrink-0 self-center" />
+                      <div className="h-10 w-[1px] bg-slate-200/90 group-hover:bg-white/15 transition-colors duration-300 shrink-0 self-center" />
                     </React.Fragment>
                   ))}
                 </div>
               </div>
-            </BentoCard>
+            </InteractiveDarkCard>
           );
         })}
       </div>

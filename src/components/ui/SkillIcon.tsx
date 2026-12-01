@@ -7,46 +7,50 @@ interface SkillIconProps {
 export function SkillIcon({ name }: SkillIconProps) {
   const normalized = name.toLowerCase().trim();
 
-  // Official logo image mapping from user-provided URLs
+  // Official local logo image mapping from public/icons/tech/
   const officialLogoMap: Record<string, string> = {
     // Agents & LLMs
-    langchain: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwoiX2kNENc1Iv7cL8jlK1j-DUx3NCRP1Ntxv9d4lWuA&s&theme=dark",
-    langgraph: "https://cdn.simpleicons.org/langgraph",
-    mcp: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlwHXQGcqsvOztw5JIik6Ni_ZIn5jO8fZHpP_UPduNQQ&s=10&theme=dark",
-    "model context protocol (mcp)": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlwHXQGcqsvOztw5JIik6Ni_ZIn5jO8fZHpP_UPduNQQ&s=10&theme=dark",
-    "sandboxed mcp tools": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlwHXQGcqsvOztw5JIik6Ni_ZIn5jO8fZHpP_UPduNQQ&s=10&theme=dark",
-    "hugging face": "https://cdn.simpleicons.org/huggingface",
+    langchain: "/icons/tech/langchain.svg",
+    langgraph: "/icons/tech/langgraph.svg",
+    mcp: "/icons/tech/mcp.png",
+    "model context protocol (mcp)": "/icons/tech/mcp.png",
+    "model context protocol": "/icons/tech/mcp.png",
+    "sandboxed mcp tools": "/icons/tech/mcp.png",
+    "hugging face": "/icons/tech/huggingface.svg",
 
     // Deep Learning & ML
-    pytorch: "https://skillicons.dev/icons?i=pytorch&theme=dark",
-    tensorflow: "https://skillicons.dev/icons?i=tensorflow&theme=dark",
-    keras: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6pdbkSrXZVzuxxqFlO5Ag2Km2YobK9QJ7jx4_fyYDoQ&s=10",
-    "scikit-learn": "https://skillicons.dev/icons?i=sklearn&theme=dark",
+    pytorch: "/icons/tech/pytorch.svg",
+    tensorflow: "/icons/tech/tensorflow.svg",
+    keras: "/icons/tech/keras.svg",
+    "scikit-learn": "/icons/tech/sklearn.svg",
 
     // Mobile
-    flutter: "https://skillicons.dev/icons?i=flutter&theme=dark",
-    dart: "https://skillicons.dev/icons?i=dart&theme=dark",
-    firebase: "https://skillicons.dev/icons?i=firebase&theme=dark",
-    "google maps sdk": "https://cdn.simpleicons.org/googlemaps",
-    "google maps": "https://cdn.simpleicons.org/googlemaps",
+    flutter: "/icons/tech/flutter.svg",
+    dart: "/icons/tech/dart.svg",
+    firebase: "/icons/tech/firebase.svg",
+    "google maps sdk": "/icons/tech/googlemaps.svg",
+    "google maps": "/icons/tech/googlemaps.svg",
 
     // Backend, Cloud & Infra
-    python: "https://skillicons.dev/icons?i=python&theme=dark",
-    fastapi: "https://skillicons.dev/icons?i=fastapi&theme=dark",
-    postgresql: "https://skillicons.dev/icons?i=postgres&theme=dark",
-    mongodb: "https://skillicons.dev/icons?i=mongodb&theme=dark",
-    supabase: "https://skillicons.dev/icons?i=supabase&theme=dark",
-    docker: "https://skillicons.dev/icons?i=docker&theme=dark",
-    aws: "https://skillicons.dev/icons?i=aws&theme=dark",
-    "aws (ec2)": "https://skillicons.dev/icons?i=aws&theme=dark",
-    git: "https://skillicons.dev/icons?i=git&theme=dark",
-    linux: "https://skillicons.dev/icons?i=linux&theme=dark",
+    python: "/icons/tech/python.svg",
+    fastapi: "/icons/tech/fastapi.svg",
+    postgresql: "/icons/tech/postgres.svg",
+    mongodb: "/icons/tech/mongodb.svg",
+    supabase: "/icons/tech/supabase.svg",
+    docker: "/icons/tech/docker.svg",
+    aws: "/icons/tech/aws.svg",
+    "aws (ec2)": "/icons/tech/aws.svg",
+    git: "/icons/tech/git.svg",
+    linux: "/icons/tech/linux.svg",
 
     // Eval & Observability
-    langsmith: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpVHpSNXb11pocuEz52sJVdWRqC3S3WweroNM6wXhZFA&s=10",
-    deepeval: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpsMjJLChS0Jwh3ziT5BPL-0X71NWql46OyiF895gvtg&s",
-    "github actions": "https://skillicons.dev/icons?i=githubactions&theme=dark",
-    vercel: "https://skillicons.dev/icons?i=vercel&theme=dark",
+    langsmith: "/icons/tech/langsmith.png",
+    deepeval: "/icons/tech/deepeval.png",
+    "github actions": "/icons/tech/githubactions.svg",
+    vercel: "/icons/tech/vercel.svg",
+
+    // Vector DBs & ML
+    qdrant: "/icons/tech/qdrant.svg",
   };
 
   // Check if official logo URL exists for this skill
@@ -62,13 +66,17 @@ export function SkillIcon({ name }: SkillIconProps) {
   // Official logo: Fill the complete card edge-to-edge
   if (officialUrl) {
     const isTransparentSvg =
-      normalized.includes("langgraph") ||
-      normalized.includes("google maps") ||
-      normalized.includes("hugging face");
+      officialUrl.endsWith(".svg") &&
+      (normalized.includes("langgraph") ||
+        normalized.includes("langchain") ||
+        normalized.includes("keras") ||
+        normalized.includes("qdrant") ||
+        normalized.includes("google maps") ||
+        normalized.includes("hugging face"));
 
     if (isTransparentSvg) {
       return (
-        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shadow-xs transition-transform duration-200 group-hover:scale-105 shrink-0 bg-white border border-slate-200/90 overflow-hidden p-2">
+        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shadow-xs transition-transform duration-200 group-hover:scale-105 shrink-0 bg-white border border-slate-200/90 overflow-hidden p-2.5">
           <img
             src={officialUrl}
             alt={name}

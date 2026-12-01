@@ -1,12 +1,21 @@
 "use client";
 
 import React from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { portfolioData } from "@/data/portfolioData";
 import { BentoCard } from "@/components/ui/BentoCard";
 import { ArrowUp } from "lucide-react";
 
+const FOOTER_LINKS = [
+  { href: "#about", label: "About" },
+  { href: "#projects", label: "Projects" },
+  { href: "#skills", label: "Skills" },
+  { href: "#contact", label: "Contact" },
+] as const;
+
 export default function Footer() {
   const { personal } = portfolioData;
+  const shouldReduceMotion = Boolean(useReducedMotion());
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -25,44 +34,35 @@ export default function Footer() {
           </p>
         </div>
 
-        {/* Center: Quick Nav in Sora with Floating Frosted Glass Capsule Card on Hover */}
+        {/* Center: Quick Nav in Sora with Black-Invert Pill on Hover */}
         <nav aria-label="Footer Navigation" className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-xs sm:text-[13px] font-sora font-semibold text-slate-800">
-          <a
-            href="#about"
-            className="px-3.5 sm:px-4 py-1.5 rounded-full text-slate-800 font-semibold border border-transparent transition-all duration-200 ease-out hover:bg-white/95 hover:backdrop-blur-md hover:border-slate-200/90 hover:shadow-xs hover:-translate-y-0.5 active:scale-95 cursor-pointer"
-          >
-            About
-          </a>
-          <a
-            href="#projects"
-            className="px-3.5 sm:px-4 py-1.5 rounded-full text-slate-800 font-semibold border border-transparent transition-all duration-200 ease-out hover:bg-white/95 hover:backdrop-blur-md hover:border-slate-200/90 hover:shadow-xs hover:-translate-y-0.5 active:scale-95 cursor-pointer"
-          >
-            Projects
-          </a>
-          <a
-            href="#skills"
-            className="px-3.5 sm:px-4 py-1.5 rounded-full text-slate-800 font-semibold border border-transparent transition-all duration-200 ease-out hover:bg-white/95 hover:backdrop-blur-md hover:border-slate-200/90 hover:shadow-xs hover:-translate-y-0.5 active:scale-95 cursor-pointer"
-          >
-            Skills
-          </a>
-          <a
-            href="#contact"
-            className="px-3.5 sm:px-4 py-1.5 rounded-full text-slate-800 font-semibold border border-transparent transition-all duration-200 ease-out hover:bg-white/95 hover:backdrop-blur-md hover:border-slate-200/90 hover:shadow-xs hover:-translate-y-0.5 active:scale-95 cursor-pointer"
-          >
-            Contact
-          </a>
+          {FOOTER_LINKS.map(({ href, label }) => (
+            <motion.a
+              key={href}
+              href={href}
+              whileHover={shouldReduceMotion ? undefined : { y: -1.5, scale: 1.03 }}
+              whileTap={{ scale: 0.96 }}
+              transition={{ type: "spring", stiffness: 450, damping: 24 }}
+              className="px-3.5 sm:px-4 py-1.5 rounded-full text-slate-800 hover:text-white font-semibold border border-transparent transition-[background-color,color,border-color,box-shadow] duration-200 hover:bg-[#090d16] hover:border-neutral-800 hover:shadow-[0_8px_20px_-4px_rgba(9,13,22,0.3)] cursor-pointer"
+            >
+              {label}
+            </motion.a>
+          ))}
         </nav>
 
         {/* Right: Back to Top */}
         <div className="flex items-center">
-          <button
+          <motion.button
             onClick={scrollToTop}
-            className="flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white border border-slate-200 text-slate-800 hover:text-black hover:border-slate-400 shadow-xs font-mono text-xs font-semibold transition-all active:scale-95 cursor-pointer"
+            whileHover={shouldReduceMotion ? undefined : { y: -1.5, scale: 1.03 }}
+            whileTap={{ scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 450, damping: 24 }}
+            className="flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white border border-slate-200 text-slate-800 hover:bg-[#090d16] hover:text-white hover:border-neutral-800 hover:shadow-[0_8px_20px_-4px_rgba(9,13,22,0.3)] shadow-xs font-mono text-xs font-semibold transition-[background-color,color,border-color,box-shadow] duration-200 cursor-pointer"
             aria-label="Scroll back to top"
           >
             <span>Top</span>
             <ArrowUp className="w-3.5 h-3.5" />
-          </button>
+          </motion.button>
         </div>
       </BentoCard>
     </footer>

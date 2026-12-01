@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useMemo } from "react";
+import React, { useRef, useMemo, useState, useEffect } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -66,19 +66,9 @@ function StardustField() {
     if (!pointsRef.current) return;
     const t = state.clock.getElapsedTime();
 
-    // Gentle floating rotation + subtle mouse parallax
-    pointsRef.current.rotation.y = t * 0.02 + pointer.x * 0.06;
-    pointsRef.current.rotation.x = -pointer.y * 0.04;
-
-    // Slow organic drifting of star dots
-    const posAttr = pointsRef.current.geometry.attributes.position as THREE.BufferAttribute;
-    const arr = posAttr.array as Float32Array;
-
-    for (let i = 0; i < particleCount; i++) {
-      const idx = i * 3 + 1;
-      arr[idx] += Math.sin(t * 0.4 + i) * 0.0018;
-    }
-    posAttr.needsUpdate = true;
+    // Gentle floating rotation + subtle mouse parallax (composited transform only, zero buffer re-upload)
+    pointsRef.current.rotation.y = t * 0.02 + pointer.x * 0.05;
+    pointsRef.current.rotation.x = -pointer.y * 0.03 + Math.sin(t * 0.08) * 0.015;
   });
 
   return (
@@ -102,12 +92,24 @@ function StardustField() {
 }
 
 export default function QuantumCosmosCanvas() {
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(mq.matches);
+    const handler = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
+
   return (
     <div className="absolute inset-0 pointer-events-none z-10">
       <Canvas
         camera={{ position: [0, 0, 7], fov: 45 }}
         dpr={[1, 2]}
-        gl={{ antialias: true, alpha: true }}
+        frameloop={reducedMotion ? "never" : "always"}
+        gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
       >
         <ambientLight intensity={1} />
         <StardustField />
