@@ -147,7 +147,7 @@ export default function QuantumHero() {
           src="/new-bg.webp"
           alt="Isometric geometric architectural grid"
           fetchPriority="high"
-          decoding="async"
+          decoding="sync"
           className="absolute inset-0 w-full h-full object-cover object-[72%_50%] md:object-right-top opacity-90 sm:opacity-95 md:opacity-100 pointer-events-none select-none z-0"
         />
 
@@ -169,7 +169,7 @@ export default function QuantumHero() {
           <motion.div
             className="max-w-2xl flex flex-col"
             variants={containerVariants}
-            initial="hidden"
+            initial={false}
             animate="visible"
           >
             {/* Eyebrow Pill */}

@@ -298,8 +298,9 @@ export default function WorkingBotSection() {
           <div className="relative w-[68%] max-w-[235px] md:max-w-none md:w-[84%] md:h-[84%]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/minecraft-bot.png"
+              src="/minecraft-bot.webp"
               alt="Minecraft software engineer bot coding on a laptop"
+              decoding="async"
               className="w-full h-full object-contain select-none pointer-events-none"
               style={{
                 mixBlendMode: "multiply",

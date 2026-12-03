@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import dynamic from "next/dynamic";
 import {
   Briefcase,
   Smartphone,
@@ -12,7 +13,13 @@ import {
 } from "lucide-react";
 import { portfolioData } from "@/data/portfolioData";
 import { SkillIcon } from "@/components/ui/SkillIcon";
-import ExperiencePhysicsBox from "./ExperiencePhysicsBox";
+
+const ExperiencePhysicsBox = dynamic(() => import("./ExperiencePhysicsBox"), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-[380px] sm:h-[460px] lg:h-[520px] rounded-2xl bg-white border border-[#E2E8F0]" />
+  ),
+});
 
 const BULLET_ICONS = [Smartphone, ShieldCheck, Layers, GitBranch] as const;
 

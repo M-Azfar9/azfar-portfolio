@@ -69,12 +69,14 @@ function ProjectCard({ project, index, variant }: ProjectCardProps) {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={encodeURI(project.image || "/Projects-SS/qwen-fine-tuning.png")}
+            src={encodeURI(project.image || "/Projects-SS/qwen-fine-tuning.webp")}
             alt={project.title}
+            loading={isMarquee ? "lazy" : "eager"}
+            decoding="async"
             onError={(e) => {
               const target = e.currentTarget;
-              if (!target.src.includes("Qwen%20Fine-Tuning.png")) {
-                target.src = "/Projects-SS/Qwen%20Fine-Tuning.png";
+              if (!target.src.includes("qwen-fine-tuning.webp")) {
+                target.src = "/Projects-SS/qwen-fine-tuning.webp";
               }
             }}
             className="max-h-full max-w-full object-contain rounded-xl sm:rounded-2xl shadow-md group-hover:scale-[1.025] transition-transform duration-500 ease-out"

@@ -214,7 +214,7 @@ export const portfolioData: PortfolioData = {
       subtitle:
         "A Claude Code-style interactive terminal assistant powered by LangGraph, ChromaDB, and DeepEval for Hybrid Code/Web RAG, AST-grounded codebase analysis, and stateful IEEE 830 requirements engineering.",
       category: "ai",
-      image: "/Projects-SS/Doxer-AI.png",
+      image: "/Projects-SS/Doxer-AI.webp",
       tagLabel: "Agentic AI & LLMs",
       description: [
         "Built a hierarchical LangGraph supervisor that routes developer requests across Hybrid Code/Web RAG, AST-grounded codebase intelligence, and stateful Human-in-the-Loop (HITL) IEEE 830 requirements engineering.",
@@ -315,7 +315,7 @@ export const portfolioData: PortfolioData = {
         "Fine-tuned Qwen3-1.7B with PEFT LoRA and Weight Space Programming to run 100% locally on everyday laptops (<2 GB RAM) with zero conversational tool hallucinations.",
       role: "Solo ML Engineer / AI Developer",
       category: "ai",
-      image: "/Projects-SS/qwen-fine-tuning.png",
+      image: "/Projects-SS/qwen-fine-tuning.webp",
       tagLabel: "LLM Fine-Tuning & Edge AI",
       description: [
         "Fine-tuned Qwen3-1.7B using PEFT LoRA (r=16, alpha=32) and TRL SFTTrainer across all 7 attention and MLP projections, raising valid JSON output from 98.0% to 99.9% and tool-name accuracy to 98.9% across 1,000 unseen enterprise APIs.",
@@ -397,7 +397,7 @@ export const portfolioData: PortfolioData = {
       subtitle:
         "Full-stack conversational AI platform built with FastAPI, LangGraph, ChromaDB, and Next.js 15 to chat with YouTube videos, GitHub repositories, PDFs, and live websites in real time.",
       category: "ai",
-      image: "/Projects-SS/Sonyc-AI.jfif",
+      image: "/Projects-SS/Sonyc-AI.webp",
       tagLabel: "Multi-Level RAG",
       description: [
         "Built a multi-level RAG orchestration backend in FastAPI (Python 3.11), LangChain, LangGraph, Google Gemini, ChromaDB, and Tavily to ground answers across YouTube transcripts, GitHub repositories, live webpages, and PDFs.",
@@ -487,7 +487,7 @@ export const portfolioData: PortfolioData = {
       subtitle: "LangGraph ReAct Agent Routing Tasks to Specialized Deep Learning Models",
       role: "Lead AI & Full-Stack Engineer",
       category: "ai",
-      image: "/Projects-SS/zerolm.jfif",
+      image: "/Projects-SS/zerolm.webp",
       tagLabel: "Agentic Deep Learning",
       githubUrl: "https://github.com/M-Azfar9/ZeroLM-AgentMesh.git",
       description: [
@@ -550,7 +550,7 @@ export const portfolioData: PortfolioData = {
       subtitle: "Production Flutter Super App with Real-Time Communication, Offline Quran & Hardened Gemini AI",
       role: "Mobile & AI Engineer · ZAM Studios",
       category: "mobile",
-      image: "/Projects-SS/KMHub.png",
+      image: "/Projects-SS/KMHub.webp",
       tagLabel: "Consumer Mobile App",
       liveUrl: "https://play.google.com/store/apps/details?id=com.zamstudios_kmchat.wa_business&pcampaignid=web_share",
       description: [
@@ -638,7 +638,7 @@ export const portfolioData: PortfolioData = {
       subtitle: "Dual-App Flutter Marketplace with Parameterized Bidding & Offline-First Architecture",
       role: "Founder, Lead Architect & Mobile Engineer",
       category: "mobile",
-      image: "/Projects-SS/Forikaam.png",
+      image: "/Projects-SS/Forikaam.webp",
       tagLabel: "Marketplace Mobile",
       description: [
         "Architected Pakistan's first parameterized reverse-auction labor marketplace (Customer & Karigar apps) backed by a 6-document PRD-driven engineering suite (FK-PRD-001) and a dual-app Flutter foundation.",
@@ -700,7 +700,7 @@ export const portfolioData: PortfolioData = {
       subtitle: "Multi-Role Flutter Mobility Ecosystem for Intracity, Intercity & Cargo Transport",
       role: "Mobile & Real-Time Systems Engineer · ZAM Studios",
       category: "mobile",
-      image: "/Projects-SS/Buggy.png",
+      image: "/Projects-SS/Buggy.webp",
       tagLabel: "Transport Platform",
       description: [
         "Built ZAM Studios' cross-platform ride-hailing system in Flutter covering Customer, Driver, and Fleet Owner (multi-driver management) interfaces inside one unified architecture using GetX and Provider.",
@@ -782,7 +782,7 @@ export const portfolioData: PortfolioData = {
       subtitle:
         "End-to-end dynamic decision support system built on 1.2M+ Cricsheet ball-by-ball records for live ODI and T20 first-innings score forecasting and second-innings chase win probability.",
       category: "ml",
-      image: "/Projects-SS/CricPulse.png",
+      image: "/Projects-SS/CricPulse.webp",
       tagLabel: "Predictive ML",
       description: [
         "Processed over 1.2 million raw Cricsheet ball-by-ball records into 200k+ clean ODI and T20 deliveries, engineering live match-state features including balls left, wickets left, current run rate, Rolling Momentum, and Resource Preservation Index.",

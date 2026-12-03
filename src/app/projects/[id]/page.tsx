@@ -149,8 +149,10 @@ async function ProjectDetailContent({ params }: PageProps) {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={encodeURI(project.image || "/Projects-SS/qwen-fine-tuning.png")}
+              src={encodeURI(project.image || "/Projects-SS/qwen-fine-tuning.webp")}
               alt={project.title}
+              fetchPriority="high"
+              decoding="sync"
               className="w-full h-full object-contain rounded-2xl transition-transform duration-500 ease-out hover:scale-[1.01]"
             />
           </div>
