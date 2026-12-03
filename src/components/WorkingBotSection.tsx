@@ -201,7 +201,7 @@ export default function WorkingBotSection() {
     <div
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className={`w-full bg-[#FFFFFF] relative ${isHovered ? "wb-paused" : ""}`}
+      className={`w-full bg-transparent relative ${isHovered ? "wb-paused" : ""}`}
     >
       <style>{`
         @keyframes screenScanPulse {
@@ -249,8 +249,8 @@ export default function WorkingBotSection() {
         }
       `}</style>
 
-      {/* Responsive Pure White Stage (#FFFFFF) */}
-      <div className="relative w-full mx-auto bg-[#FFFFFF]">
+      {/* Transparent Stage so bot blends onto parent section background */}
+      <div className="relative w-full mx-auto bg-transparent">
         {/* Mobile Bubbles Stack (< 768px) — Mind card aligned right, Terminal card aligned left, directly above bot */}
         <div className="flex flex-col gap-2.5 mb-2 md:hidden min-h-[72px] justify-end">
           <AnimatePresence>
@@ -292,19 +292,22 @@ export default function WorkingBotSection() {
           </AnimatePresence>
         </div>
 
-        {/* Aspect-Ratio Matched Scene Stage matching Image 2 (1024 x 846) on md+; compact on mobile */}
-        <div className="relative w-full md:aspect-[1024/846] bg-[#FFFFFF] overflow-visible flex md:items-end justify-center">
+        {/* Aspect-Ratio Matched Scene Stage matching 2272 x 1878 on md+; compact on mobile */}
+        <div className="relative w-full md:aspect-[2272/1878] bg-transparent overflow-visible flex md:items-end justify-center">
           {/* Static Bot Asset Layer (compact on mobile, 84% on md+ so desktop bubbles sit in clean whitespace) */}
           <div className="relative w-[68%] max-w-[235px] md:max-w-none md:w-[84%] md:h-[84%]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/minecraft-bot.webp"
               alt="Minecraft software engineer bot coding on a laptop"
-              decoding="async"
+              width={1200}
+              height={992}
+              fetchPriority="high"
+              decoding="sync"
               className="w-full h-full object-contain select-none pointer-events-none"
               style={{
                 mixBlendMode: "multiply",
-                filter: "grayscale(100%) contrast(150%)",
+                filter: "grayscale(100%) brightness(1.04) contrast(155%)",
               }}
             />
 
@@ -351,8 +354,8 @@ export default function WorkingBotSection() {
                 initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 4, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-                className="hidden md:block absolute z-20"
+                transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+                className="hidden md:block absolute z-20 origin-bottom-right"
                 style={{
                   left: "0%",
                   bottom: "51%",
@@ -399,8 +402,8 @@ export default function WorkingBotSection() {
                 initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 4, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-                className="hidden md:block absolute z-20"
+                transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+                className="hidden md:block absolute z-20 origin-bottom-left"
                 style={{
                   right: "0%",
                   bottom: "64%",

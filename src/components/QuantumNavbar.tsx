@@ -18,7 +18,7 @@ export default function QuantumNavbar() {
   const { personal } = portfolioData;
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 bg-[#f8fafc]/90 backdrop-blur-md pt-[env(safe-area-inset-top,0px)]">
+    <header className="fixed top-0 inset-x-0 z-50 bg-[#F3F3F1]/90 backdrop-blur-md pt-[env(safe-area-inset-top,0px)]">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between text-[#090d16]">
         {/* Brand / Logo: AZFAR in Deltha font */}
         <a href="#" className="flex items-center cursor-pointer group shrink-0">

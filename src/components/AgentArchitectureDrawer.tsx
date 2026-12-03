@@ -222,13 +222,13 @@ function MermaidDiagram({ chart, idKey }: { chart: string; idKey: string }) {
           },
           themeVariables: {
             background: "#FFFFFF",
-            primaryColor: "#F8F9FA",
+            primaryColor: "#F3F3F1",
             primaryTextColor: "#090d16",
             primaryBorderColor: "#090d16",
             lineColor: "#334155",
             secondaryColor: "#F1F5F9",
             tertiaryColor: "#FFFFFF",
-            clusterBkg: "#F8F9FA",
+            clusterBkg: "#F3F3F1",
             clusterBorder: "#CBD5E1",
             edgeLabelBackground: "#FFFFFF",
             fontFamily: "var(--font-sans), ui-sans-serif, system-ui, sans-serif",
@@ -321,7 +321,7 @@ export default function AgentArchitectureDrawer() {
                 : { opacity: 0, y: 8, transition: { duration: 0.18, ease: "easeOut" } }
             }
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-8 rounded-[24px] border border-slate-200/90 bg-[#F8F9FA] p-5 sm:p-8"
+            className="mt-8 rounded-[24px] border border-slate-200/90 bg-[#F3F3F1] p-5 sm:p-8"
           >
             {/* Architecture Subgraph Tabs */}
             <div className="flex flex-wrap gap-2 pb-6 border-b border-slate-200/80">

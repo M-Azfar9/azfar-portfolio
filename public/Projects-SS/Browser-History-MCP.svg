@@ -6,7 +6,7 @@
   </defs>
 
   <!-- Canvas Background -->
-  <rect width="1280" height="800" fill="#F8F9FA" />
+  <rect width="1280" height="800" fill="#F3F3F1" />
   <rect width="1280" height="800" fill="url(#dotGrid)" />
 
   <!-- Top Header Strip -->

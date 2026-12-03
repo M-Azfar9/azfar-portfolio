@@ -94,7 +94,7 @@ async function ProjectDetailContent({ params }: PageProps) {
         <div className="max-w-[1360px] mx-auto">
           <div className="flex flex-col gap-4 max-w-4xl">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center px-3.5 py-1 rounded-full text-[11px] font-mono font-semibold uppercase tracking-[0.08em] bg-[#F8F9FA] border border-slate-200/90 text-slate-700">
+              <span className="inline-flex items-center px-3.5 py-1 rounded-full text-[11px] font-mono font-semibold uppercase tracking-[0.08em] bg-[#F3F3F1] border border-slate-200/90 text-slate-700">
                 {project.tagLabel || project.category}
               </span>
             </div>
@@ -200,8 +200,8 @@ async function ProjectDetailContent({ params }: PageProps) {
         </div>
       </section>
 
-      {/* Band 2 (#F8F9FA): 2-Column Editorial Split for Architecture & Tech Stack */}
-      <section className="w-full bg-[#F8F9FA] py-14 sm:py-20 px-4 sm:px-8 lg:px-16">
+      {/* Band 2 (#F3F3F1): 2-Column Editorial Split for Architecture & Tech Stack */}
+      <section className="w-full bg-[#F3F3F1] py-14 sm:py-20 px-4 sm:px-8 lg:px-16">
         <div className="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column: Engineering Breakdown or Deliverables */}
           <div className="lg:col-span-7 lg:pr-12 lg:border-r lg:border-slate-200/80 flex flex-col">
@@ -310,7 +310,7 @@ async function ProjectDetailContent({ params }: PageProps) {
             href={`/projects/${prevProject.id}`}
             className="group py-6 sm:pr-8 flex items-center gap-4 transition-colors"
           >
-            <div className="w-10 h-10 rounded-full bg-[#F8F9FA] border border-slate-200/90 flex items-center justify-center text-slate-700 group-hover:bg-[#090d16] group-hover:text-white group-hover:border-[#090d16] group-hover:-translate-x-1 transition-all shrink-0">
+            <div className="w-10 h-10 rounded-full bg-[#F3F3F1] border border-slate-200/90 flex items-center justify-center text-slate-700 group-hover:bg-[#090d16] group-hover:text-white group-hover:border-[#090d16] group-hover:-translate-x-1 transition-all shrink-0">
               <ChevronLeft className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -335,7 +335,7 @@ async function ProjectDetailContent({ params }: PageProps) {
                 {nextProject.title}
               </span>
             </div>
-            <div className="w-10 h-10 rounded-full bg-[#F8F9FA] border border-slate-200/90 flex items-center justify-center text-slate-700 group-hover:bg-[#090d16] group-hover:text-white group-hover:border-[#090d16] group-hover:translate-x-1 transition-all shrink-0">
+            <div className="w-10 h-10 rounded-full bg-[#F3F3F1] border border-slate-200/90 flex items-center justify-center text-slate-700 group-hover:bg-[#090d16] group-hover:text-white group-hover:border-[#090d16] group-hover:translate-x-1 transition-all shrink-0">
               <ChevronRight className="w-5 h-5" />
             </div>
           </Link>

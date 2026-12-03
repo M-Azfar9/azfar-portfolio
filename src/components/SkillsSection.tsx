@@ -38,7 +38,7 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="w-full bg-[#F8F9FA] py-16 sm:py-24 lg:py-32 px-4 sm:px-8 lg:px-16 relative z-20"
+      className="w-full bg-[#F3F3F1] py-16 sm:py-24 lg:py-32 px-4 sm:px-8 lg:px-16 relative z-20"
     >
       <div className="max-w-[1360px] mx-auto">
       <style>{`

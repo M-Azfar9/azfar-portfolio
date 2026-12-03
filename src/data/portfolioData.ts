@@ -104,7 +104,7 @@ export const portfolioData: PortfolioData = {
   personal: {
     name: "MUHAMMAD AZFAR",
     role: "AI Engineer & Flutter Developer",
-    eyebrow: "NUST · OPEN TO AI & SWE OPPORTUNITIES",
+    eyebrow: "Open to Full-Time & Remote · Let's talk →",
     tagline: "AGENTIC AI SYSTEMS · LLM EVALUATION · MOBILE ARCHITECTURE",
     location: "Islamabad, Pakistan",
     email: "azfaransari55@gmail.com",

@@ -31,7 +31,7 @@ export default function RubiksCubeSection() {
   return (
     <section
       id="experience"
-      className="w-full bg-[#F8F9FA] py-16 sm:py-24 lg:py-28 px-4 sm:px-8 lg:px-16 relative z-20"
+      className="w-full bg-[#F3F3F1] py-16 sm:py-24 lg:py-28 px-4 sm:px-8 lg:px-16 relative z-20"
     >
       <div className="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         {/* Right Column on Desktop (First on Mobile): Professional Experience */}

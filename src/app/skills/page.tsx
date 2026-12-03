@@ -21,8 +21,8 @@ function SkillDomainBand({
   index: number;
 }) {
   const isGrayBand = index % 2 === 0;
-  const bandBg = isGrayBand ? "bg-[#F8F9FA]" : "bg-[#FFFFFF]";
-  const chipBg = isGrayBand ? "bg-[#FFFFFF]" : "bg-[#F8F9FA]";
+  const bandBg = isGrayBand ? "bg-[#F3F3F1]" : "bg-[#FFFFFF]";
+  const chipBg = isGrayBand ? "bg-[#FFFFFF]" : "bg-[#F3F3F1]";
   const domainId = slugifyDomain(skillGroup.category);
   const indexLabel = String(index + 1).padStart(2, "0");
 
@@ -100,7 +100,7 @@ export default function SkillsPage() {
       <section className="w-full bg-[#FFFFFF] pt-28 sm:pt-32 pb-12 sm:pb-16 px-4 sm:px-8 lg:px-16">
         <div className="max-w-[1360px] mx-auto">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8F9FA] border border-slate-200/90 text-[11px] font-mono font-semibold tracking-[0.12em] text-slate-600 uppercase mb-5">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3F3F1] border border-slate-200/90 text-[11px] font-mono font-semibold tracking-[0.12em] text-slate-600 uppercase mb-5">
               <Layers className="w-3.5 h-3.5 text-slate-800" />
               <span>Technical Architecture Matrix</span>
             </div>
