@@ -1,198 +1,124 @@
 "use client";
 
 import React from "react";
-import { BentoSectionHeader } from "@/components/ui/BentoCard";
-import { InteractiveDarkCard } from "@/components/ui/InteractiveDarkCard";
+import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
 import { SkillIcon } from "@/components/ui/SkillIcon";
 
+const MARQUEE_ROWS = [
+  {
+    direction: "left" as const,
+    duration: 28,
+    offsetClass: "pl-0",
+    items: ["Python", "PyTorch", "LangGraph", "LangChain", "MCP", "Hugging Face", "FastAPI"],
+  },
+  {
+    direction: "right" as const,
+    duration: 32,
+    offsetClass: "pl-8 sm:pl-12",
+    items: ["Flutter", "Dart", "Firebase", "Supabase", "Google Maps", "Docker", "AWS"],
+  },
+  {
+    direction: "left" as const,
+    duration: 30,
+    offsetClass: "pl-4 sm:pl-6",
+    items: ["TensorFlow", "Keras", "Scikit-learn", "Qdrant", "PostgreSQL", "MongoDB"],
+  },
+  {
+    direction: "right" as const,
+    duration: 26,
+    offsetClass: "pl-10 sm:pl-14",
+    items: ["LangSmith", "DeepEval", "GitHub Actions", "Vercel", "Git", "Linux"],
+  },
+];
+
 export default function SkillsSection() {
-  const fullSkills = [
-    {
-      category: "Generative AI & LLM Systems",
-      abstractIcon: "/abstracts/geometry1.svg",
-      items: [
-        "LangGraph",
-        "LangChain",
-        "Model Context Protocol (MCP)",
-        "Agentic RAG",
-        "Multi-Agent Swarms",
-        "Tool Calling & Routing",
-        "Human-in-the-Loop (HITL)",
-        "Prompt Injection & Guardrails",
-        "State Checkpointing",
-      ],
-    },
-    {
-      category: "Fine-Tuning & Deep Learning",
-      abstractIcon: "/abstracts/geometry2.svg",
-      items: [
-        "PyTorch",
-        "Hugging Face",
-        "TensorFlow",
-        "Keras",
-        "PEFT & LoRA / QLoRA",
-        "Supervised Fine-Tuning (SFT)",
-        "TRL",
-        "Quantization (INT4/INT8/FP16)",
-        "Transfer Learning",
-      ],
-    },
-    {
-      category: "Mobile Development (Flutter & Dart)",
-      abstractIcon: "/abstracts/geometry3.svg",
-      items: [
-        "Flutter",
-        "Dart",
-        "Riverpod",
-        "Firebase",
-        "Google Maps SDK",
-        "Supabase",
-        "Isar Database",
-        "PostGIS",
-        "Clean Architecture",
-        "REST APIs",
-      ],
-    },
-    {
-      category: "Retrieval, Vector DBs & ML",
-      abstractIcon: "/abstracts/geometry4.svg",
-      items: [
-        "FAISS",
-        "Qdrant",
-        "ChromaDB",
-        "Vector Embeddings (BGE, Gemini)",
-        "Hybrid Search & Reranking",
-        "Scikit-learn",
-        "XGBoost",
-        "CatBoost",
-        "LightGBM",
-      ],
-    },
-    {
-      category: "Backend & Distributed Cloud",
-      abstractIcon: "/abstracts/geometry5.svg",
-      items: [
-        "Python",
-        "FastAPI",
-        "Docker",
-        "PostgreSQL",
-        "MongoDB",
-        "AWS",
-        "Git",
-        "Linux",
-      ],
-    },
-    {
-      category: "Evaluation, Observability & Ops",
-      abstractIcon: "/abstracts/geometry6.svg",
-      items: [
-        "LangSmith",
-        "DeepEval",
-        "LLM-as-a-Judge",
-        "GitHub Actions",
-        "Vercel",
-        "Sandboxed MCP Tools",
-        "Regression Testing",
-        "CI/CD Pipelines",
-      ],
-    },
-  ];
+  const shouldReduceMotion = Boolean(useReducedMotion());
 
   return (
-    <section id="skills" className="py-16 sm:py-24 lg:py-32 px-4 sm:px-8 lg:px-16 max-w-[1360px] mx-auto relative z-20">
-      {/* Scoped CSS Keyframes ensuring absolute browser compatibility */}
+    <section
+      id="skills"
+      className="w-full bg-[#F8F9FA] py-16 sm:py-24 lg:py-32 px-4 sm:px-8 lg:px-16 relative z-20"
+    >
+      <div className="max-w-[1360px] mx-auto">
       <style>{`
-        @keyframes marqueeScrollLeft {
-          0% {
-            transform: translateX(0%);
-          }
-          100% {
-            transform: translateX(-50%);
-          }
-        }
-        .domain-bento-card:hover .domain-marquee-track {
+        .skills-wall:hover .skills-marquee-track {
           animation-play-state: paused !important;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .skills-marquee-track {
+            animation: none !important;
+          }
         }
       `}</style>
 
-      <BentoSectionHeader
-        title="Technical Architecture Matrix"
-        description="Core technologies, frameworks, and developer tools I work with across AI engineering, deep learning, mobile development, and cloud infrastructure."
-      />
+      {/* Editorial 2-Column Split Layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left: 4-Row Staggered Icon Marquee Wall */}
+          <div className="lg:col-span-7 skills-wall relative overflow-hidden marquee-mask py-2">
+            <div className="flex flex-col gap-3.5 sm:gap-4">
+              {MARQUEE_ROWS.map((row, rowIdx) => {
+                const repeated = [...row.items, ...row.items, ...row.items, ...row.items];
+                const animName =
+                  row.direction === "left" ? "marqueeScrollLeft" : "marqueeScrollRight";
 
-      {/* 6-Card Responsive Bento Matrix with Independent Auto-Scrolling Marquees */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {fullSkills.map((skillGroup, idx) => {
-          // 4x duplication guarantees seamless, gapless horizontal infinite loop on all screen sizes
-          const quadrupledItems = [
-            ...skillGroup.items,
-            ...skillGroup.items,
-            ...skillGroup.items,
-            ...skillGroup.items,
-          ];
+                return (
+                  <div key={rowIdx} className={`w-full overflow-hidden ${row.offsetClass}`}>
+                    <div
+                      className="skills-marquee-track flex flex-row flex-nowrap items-center gap-3.5 sm:gap-4 w-max"
+                      style={{
+                        animation: `${animName} ${row.duration}s linear infinite`,
+                        willChange: "transform",
+                      }}
+                    >
+                      {repeated.map((skill, idx) => (
+                        <div
+                          key={`${skill}-${idx}`}
+                          title={skill}
+                          className="group/tile w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white border border-slate-200/80 shadow-[0_4px_14px_-4px_rgba(15,23,42,0.06)] flex items-center justify-center shrink-0 transition-transform duration-200 hover:-translate-y-0.5 hover:border-slate-300"
+                        >
+                          <SkillIcon name={skill} />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
 
-          // Same physical speed (pixels-per-second) calculation:
-          // Duration is proportional to item count so all boxes move at identical pace
-          const duration = skillGroup.items.length * 3.2;
+          {/* Right: Editorial Heading, Description & Action Pills */}
+          <div className="lg:col-span-5 flex flex-col items-start text-left">
+            <span className="text-xs font-mono font-semibold tracking-[0.14em] text-slate-600 uppercase mb-3">
+              Technical Architecture Matrix
+            </span>
 
-          return (
-            <InteractiveDarkCard
-              key={idx}
-              tiltMax={4}
-              className="domain-bento-card cursor-pointer h-full"
-            >
-              {/* Centered Domain Header with Abstract Icon Above Heading */}
-              <div className="relative z-10 flex flex-col items-center justify-center text-center pt-2">
-                <div className="w-14 h-14 sm:w-20 sm:h-20 mb-2.5 sm:mb-3 flex items-center justify-center transition-transform duration-300 ease-out group-hover:-translate-y-1">
-                  <img
-                    src={skillGroup.abstractIcon}
-                    alt={`${skillGroup.category} abstract icon`}
-                    className="w-full h-full object-contain select-none pointer-events-none group-hover:invert transition-[filter] duration-300"
-                    loading="eager"
-                  />
-                </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-[#090d16] font-sora leading-[1.12]">
+              Production stack across AI, mobile, and cloud
+            </h2>
 
-                <h3 className="text-lg sm:text-xl font-bold text-slate-900 font-sora tracking-tight group-hover:text-white transition-colors duration-300 text-center px-1 sm:px-2">
-                  {skillGroup.category}
-                </h3>
-              </div>
+            <p className="text-sm sm:text-base text-slate-600 font-sans leading-relaxed mt-4 max-w-md">
+              Core technologies, frameworks, and developer tools I use to build evaluated agentic workflows, fine-tuned models, and scalable cross-platform apps.
+            </p>
 
-              {/* Smooth Full-Width Horizontal Transition Line Above Marquee */}
-              <div className="relative z-10 w-full h-[1px] bg-slate-200/90 my-5 transition-colors duration-300 group-hover:bg-white/15" />
-
-              {/* Marquee Window: Individual Pause on Hover (Only This Domain Stops) */}
-              <div className="relative z-10 w-full overflow-hidden marquee-mask py-2">
-                <div
-                  className="domain-marquee-track flex flex-row flex-nowrap items-center w-max"
-                  style={{
-                    display: "flex",
-                    flexDirection: "row",
-                    flexWrap: "nowrap",
-                    alignItems: "center",
-                    width: "max-content",
-                    animation: `marqueeScrollLeft ${duration}s linear infinite`,
-                    willChange: "transform",
-                  }}
+            {/* Action Pill -> Navigates to dedicated /skills page */}
+            <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-start gap-3 mt-7 w-full sm:w-auto">
+              <motion.div
+                whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
+                whileTap={{ scale: 0.96 }}
+                transition={{ type: "spring", stiffness: 400, damping: 24 }}
+                className="w-full sm:w-auto"
+              >
+                <Link
+                  href="/skills"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#090d16] text-white hover:bg-neutral-800 font-inter font-semibold text-xs sm:text-sm transition-colors duration-150 shadow-sm cursor-pointer"
                 >
-                  {quadrupledItems.map((skill, sIdx) => (
-                    <React.Fragment key={`${skill}-${sIdx}`}>
-                      {/* Marquee Item: Large App Icon on Top, Name Below */}
-                      <div className="flex flex-col items-center justify-center gap-2 px-5 sm:px-6 shrink-0 select-none group/item">
-                        <SkillIcon name={skill} />
-                        <span className="font-sans text-xs sm:text-sm font-semibold text-slate-800 group-hover:text-neutral-200 transition-colors duration-300 text-center tracking-tight whitespace-nowrap">
-                          {skill}
-                        </span>
-                      </div>
-
-                      {/* Subtle Vertical Divider Line Between Skills */}
-                      <div className="h-10 w-[1px] bg-slate-200/90 group-hover:bg-white/15 transition-colors duration-300 shrink-0 self-center" />
-                    </React.Fragment>
-                  ))}
-                </div>
-              </div>
-            </InteractiveDarkCard>
-          );
-        })}
+                  <span>View All Tech Stacks</span>
+                </Link>
+              </motion.div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

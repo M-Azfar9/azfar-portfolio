@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useRef, useState, useEffect, type MouseEvent, type ReactNode } from "react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
-import dynamic from "next/dynamic";
+import React, { useRef, type MouseEvent, type ReactNode } from "react";
+import { ArrowUpRight } from "lucide-react";
 import {
   motion,
   useMotionValue,
@@ -13,19 +12,6 @@ import {
   type Variants,
 } from "motion/react";
 import { portfolioData } from "@/data/portfolioData";
-
-const DynamicQuantumCosmos = dynamic(
-  () => import("./canvas/QuantumCosmosCanvas"),
-  { ssr: false }
-);
-
-const HERO_SECTIONS = [
-  { id: "hero", href: "#hero", label: "Hero" },
-  { id: "about", href: "#about", label: "About" },
-  { id: "projects", href: "#projects", label: "Projects" },
-  { id: "skills", href: "#skills", label: "Skills" },
-  { id: "contact", href: "#contact", label: "Contact" },
-] as const;
 
 interface MagneticLinkProps {
   href: string;
@@ -90,8 +76,6 @@ function MagneticLink({
 export default function QuantumHero() {
   const { personal } = portfolioData;
   const heroRef = useRef<HTMLElement>(null);
-  const [heroHeight, setHeroHeight] = useState<number>(0);
-  const [activeSection, setActiveSection] = useState<string>("hero");
   const shouldReduceMotion = Boolean(useReducedMotion());
 
   const { scrollYProgress } = useScroll({
@@ -99,9 +83,9 @@ export default function QuantumHero() {
     offset: ["start start", "end start"],
   });
 
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0]);
-  const contentY = useTransform(scrollYProgress, [0, 0.65], [0, 40]);
-  const contentScale = useTransform(scrollYProgress, [0, 0.65], [1, 0.98]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
+  const contentY = useTransform(scrollYProgress, [0, 0.75], [0, 32]);
+  const contentScale = useTransform(scrollYProgress, [0, 0.75], [1, 0.98]);
 
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
@@ -149,235 +133,114 @@ export default function QuantumHero() {
         },
       };
 
-  useEffect(() => {
-    if (!heroRef.current) return;
-    const updateHeight = () => {
-      if (heroRef.current) {
-        setHeroHeight(heroRef.current.offsetHeight);
-      }
-    };
-
-    updateHeight();
-
-    const resizeObserver = new ResizeObserver(() => {
-      updateHeight();
-    });
-
-    resizeObserver.observe(heroRef.current);
-    window.addEventListener("resize", updateHeight);
-
-    // Track active section for right-side pagination dots
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id === "hero" || !entry.target.id ? "hero" : entry.target.id;
-            setActiveSection(id);
-          }
-        });
-      },
-      { rootMargin: "-20% 0px -40% 0px", threshold: 0.1 }
-    );
-
-    HERO_SECTIONS.forEach(({ id }) => {
-      const el = id === "hero" ? heroRef.current : document.getElementById(id);
-      if (el) sectionObserver.observe(el);
-    });
-
-    return () => {
-      resizeObserver.disconnect();
-      sectionObserver.disconnect();
-      window.removeEventListener("resize", updateHeight);
-    };
-  }, []);
-
   return (
-    <>
-      <section id="hero" ref={heroRef} className="relative w-full min-h-[100svh] sm:min-h-[700px] flex items-center overflow-hidden select-none bg-[#f8fafc]">
-        {/* Background Image: Directly visible with object-cover and cache-busting */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/hero-section-bg.webp?v=2"
-        alt="Quantum Horizons Cosmic Background"
-        fetchPriority="high"
-        decoding="async"
-        className="absolute inset-0 w-full h-full object-cover object-center z-0 pointer-events-none opacity-70"
-        style={{ 
-          imageRendering: "-webkit-optimize-contrast",
-          opacity: 0.7,
-        }}
-      />
+    <section
+      id="hero"
+      ref={heroRef}
+      className="w-full bg-[#f8fafc] pt-20 sm:pt-24 pb-6 sm:pb-12 px-3.5 sm:px-8 lg:px-12 relative z-20"
+    >
+      {/* Framed Rounded Architectural Hero Card */}
+      <div className="relative max-w-[1360px] mx-auto rounded-[28px] sm:rounded-[36px] overflow-hidden bg-[#f2f1ed] min-h-[calc(100svh-5.75rem)] sm:min-h-[600px] lg:min-h-[670px] flex items-center border border-slate-200/70 shadow-[0_8px_30px_-8px_rgba(15,23,42,0.06)]">
+        {/* Isometric Architectural Grid Background — cleanly framed for both mobile and desktop */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/new-bg.webp"
+          alt="Isometric geometric architectural grid"
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover object-[72%_50%] md:object-right-top opacity-90 sm:opacity-95 md:opacity-100 pointer-events-none select-none z-0"
+        />
 
-      {/* Interactive R3F 3D Moving Stars Canvas (Circular dots on top of image) */}
-      <div className="absolute inset-0 z-10 pointer-events-none">
-        <DynamicQuantumCosmos />
-      </div>
+        {/* Soft Directional Scrim for High Text Contrast */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-10 pointer-events-none bg-gradient-to-r from-[#f8fafc]/92 via-[#f8fafc]/68 to-transparent md:from-[#f2f1ed]/65 md:via-transparent md:to-transparent"
+        />
 
-      {/* Hero UI Content (z-20 on top of image and stars) with scroll-linked dissolve */}
-      <motion.div
-        className="relative z-20 w-full max-w-[1360px] mx-auto px-5 sm:px-12 lg:px-16 flex flex-col justify-center h-full pt-20 sm:pt-16 pb-12 sm:pb-0"
-        style={
-          shouldReduceMotion
-            ? undefined
-            : { opacity: contentOpacity, y: contentY, scale: contentScale }
-        }
-      >
+        {/* Hero Typography & Actions */}
         <motion.div
-          className="max-w-4xl flex flex-col"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
+          className="relative z-20 w-full px-5 sm:px-12 lg:px-16 py-10 sm:py-16"
+          style={
+            shouldReduceMotion
+              ? undefined
+              : { opacity: contentOpacity, y: contentY, scale: contentScale }
+          }
         >
-          {/* Eyebrow Pill with translucent frosted glass and subtle spring hover */}
           <motion.div
-            variants={pillVariants}
-            whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
-            transition={{ type: "spring", stiffness: 400, damping: 25 }}
-            className="inline-flex items-center px-3.5 sm:px-4 py-1.5 rounded-full w-fit text-[10px] sm:text-xs font-mono tracking-[0.14em] sm:tracking-[0.18em] text-black font-bold uppercase mb-4 sm:mb-5"
-            style={{
-              backgroundColor: "rgba(255, 255, 255, 0.52)",
-              backdropFilter: "blur(20px) saturate(180%)",
-              WebkitBackdropFilter: "blur(20px) saturate(180%)",
-              border: "1px solid rgba(255, 255, 255, 0.8)",
-              boxShadow: "0 4px 20px -2px rgba(15, 23, 42, 0.05)"
-            }}
+            className="max-w-2xl flex flex-col"
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
           >
-            <span>{personal.eyebrow}</span>
-          </motion.div>
+            {/* Eyebrow Pill */}
+            <motion.div
+              variants={pillVariants}
+              whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
+              transition={{ type: "spring", stiffness: 400, damping: 25 }}
+              className="inline-flex items-center px-3.5 sm:px-4 py-1.5 rounded-full w-fit text-[9.5px] sm:text-[11px] font-mono tracking-[0.07em] sm:tracking-[0.14em] text-[#090d16] font-semibold uppercase border border-[#090d16]/20 bg-white/95 backdrop-blur-sm shadow-[0_2px_10px_-2px_rgba(9,13,22,0.08)] mb-5 sm:mb-6"
+            >
+              <span>{personal.eyebrow}</span>
+            </motion.div>
 
-          {/* Main Title using Deltha Font with Normal Weight */}
-          <div className="flex flex-col">
-            <h1 className="font-hero font-normal text-3xl sm:text-5xl md:text-6xl lg:text-[76px] xl:text-[86px] tracking-[0.01em] sm:tracking-[0.02em] leading-[0.94] uppercase">
-              <span className="block overflow-hidden py-0.5">
-                <motion.span variants={titleLineVariants} className="block text-black font-normal">
-                  MUHAMMAD
-                </motion.span>
-              </span>
-              <span className="block overflow-hidden py-0.5">
-                <motion.span variants={titleLineVariants} className="block text-black font-normal">
-                  AZFAR
-                </motion.span>
-              </span>
-            </h1>
+            {/* Main Title using Deltha Font with fluid mobile sizing */}
+            <div className="flex flex-col">
+              <h1 className="font-hero font-normal text-[clamp(1.7rem,7.8vw,3rem)] sm:text-5xl md:text-6xl lg:text-[72px] tracking-[0.02em] leading-[1.04] sm:leading-[0.98] uppercase text-[#090d16]">
+                <span className="block overflow-hidden py-0.5">
+                  <motion.span variants={titleLineVariants} className="block font-normal">
+                    MUHAMMAD
+                  </motion.span>
+                </span>
+                <span className="block overflow-hidden py-0.5">
+                  <motion.span variants={titleLineVariants} className="block font-normal">
+                    AZFAR
+                  </motion.span>
+                </span>
+              </h1>
 
-            {/* Tagline with spring entrance & balanced typography weight */}
+              {/* Specialization Tagline */}
+              <motion.p
+                variants={supportVariants}
+                className="font-inter font-semibold text-[11px] sm:text-sm md:text-[15px] tracking-[0.08em] sm:tracking-[0.14em] text-slate-800 uppercase mt-3.5 sm:mt-4 leading-relaxed"
+              >
+                {personal.tagline}
+              </motion.p>
+            </div>
+
+            {/* Description */}
             <motion.p
               variants={supportVariants}
-              className="font-inter font-semibold text-xs sm:text-base lg:text-xl tracking-[0.08em] sm:tracking-[0.14em] text-slate-900 uppercase mt-3 sm:mt-4"
+              className="font-inter font-normal text-[13px] sm:text-sm md:text-[15px] text-slate-700 sm:text-slate-600 max-w-lg leading-relaxed mt-3"
             >
-              {personal.tagline}
+              From intelligent AI workflows and agent swarms to high-performance mobile systems, turning complex architectures into practical software.
             </motion.p>
-          </div>
 
-          {/* Description with spring entrance */}
-          <motion.p
-            variants={supportVariants}
-            className="font-inter font-normal text-xs sm:text-sm md:text-base text-slate-700 max-w-xl leading-relaxed mt-3 sm:mt-4"
-          >
-            From intelligent AI workflows and agent swarms to high-performance mobile systems, turning complex architectures into practical software.
-          </motion.p>
-
-          {/* Action Buttons: Magnetic spring links with tactile tap feedback */}
-          <motion.div
-            variants={supportVariants}
-            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mt-6 sm:mt-10"
-          >
-            <MagneticLink
-              href={personal.resumeUrl}
-              external
-              reducedMotion={shouldReduceMotion}
-              className="glow-button font-inter font-semibold text-xs sm:text-sm px-8 py-3.5 rounded-full flex items-center justify-center gap-2 cursor-pointer shadow-md group"
+            {/* Action Buttons: Compact side-by-side pills on both mobile and desktop */}
+            <motion.div
+              variants={supportVariants}
+              className="flex flex-row flex-wrap items-center gap-3 sm:gap-3.5 mt-7 sm:mt-9"
             >
-              <span>Resume</span>
-              <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </MagneticLink>
+              <MagneticLink
+                href={personal.resumeUrl}
+                external
+                reducedMotion={shouldReduceMotion}
+                className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 rounded-full bg-[#090d16] text-white hover:bg-neutral-800 font-inter font-semibold text-xs sm:text-sm transition-colors duration-150 shadow-sm cursor-pointer group"
+              >
+                <span>Resume</span>
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </MagneticLink>
 
-            <MagneticLink
-              href="#contact"
-              reducedMotion={shouldReduceMotion}
-              className="hero-secondary-btn font-inter font-semibold text-xs sm:text-sm px-8 py-3.5 rounded-full flex items-center justify-center cursor-pointer shadow-xs"
-            >
-              Contact Me
-            </MagneticLink>
+              <MagneticLink
+                href="#contact"
+                reducedMotion={shouldReduceMotion}
+                className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 rounded-full border border-[#090d16]/15 sm:border-black/25 bg-white/85 backdrop-blur-sm sm:bg-transparent text-[#090d16] hover:bg-[#090d16] hover:text-white hover:border-[#090d16] font-inter font-semibold text-xs sm:text-sm transition-colors duration-150 cursor-pointer shadow-2xs sm:shadow-none"
+              >
+                <span>Contact Me</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
+              </MagneticLink>
+            </motion.div>
           </motion.div>
         </motion.div>
-      </motion.div>
-
-      {/* Bottom Center: Scroll to explore with spring micro-interaction */}
-      <motion.a
-        href="#about"
-        whileHover={shouldReduceMotion ? undefined : { y: 3 }}
-        whileTap={{ scale: 0.92 }}
-        transition={{ type: "spring", stiffness: 400, damping: 18 }}
-        className="group absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 text-[10px] sm:text-[11px] font-mono text-slate-700 font-semibold tracking-widest uppercase hover:text-black transition-colors duration-200 cursor-pointer"
-        aria-label="Scroll to explore"
-      >
-        <span className="opacity-75 group-hover:opacity-100 transition-opacity">Scroll to explore</span>
-        <div className="w-6 h-6 rounded-full border border-black/15 flex items-center justify-center group-hover:border-black/40 group-hover:bg-white/60 transition-colors duration-200">
-          <ArrowDown className="w-3 h-3 text-slate-800" />
-        </div>
-      </motion.a>
-
-      {/* Right margin pagination dots with shared layoutId spring capsule */}
-      <div className="fixed right-6 sm:right-10 top-1/2 -translate-y-1/2 z-30 hidden sm:flex flex-col items-center gap-2.5">
-        {HERO_SECTIONS.map(({ id, href, label }) => {
-          const isActive = activeSection === id;
-          return (
-            <a
-              key={id}
-              href={href}
-              aria-label={label}
-              className="group relative flex items-center justify-center w-4 py-0.5 cursor-pointer"
-            >
-              {isActive ? (
-                <motion.span
-                  layoutId="activeHeroDot"
-                  className="block w-2 h-6 rounded-full bg-black shadow-sm"
-                  transition={
-                    shouldReduceMotion
-                      ? { duration: 0.01 }
-                      : { type: "spring", stiffness: 380, damping: 28 }
-                  }
-                />
-              ) : (
-                <span className="block w-2 h-2 rounded-full bg-black/25 group-hover:bg-black/60 transition-colors duration-150" />
-              )}
-            </a>
-          );
-        })}
       </div>
     </section>
-
-    {/* Mirror Reflection Transition Zone into Light Theme (#f8fafc) */}
-    <div 
-      className="relative w-full h-[22vh] min-h-[140px] max-h-[260px] overflow-hidden select-none bg-[#f8fafc] pointer-events-none -mt-[1px]"
-      aria-hidden="true"
-    >
-      {/* Exact Vertically Flipped Mirror of the Hero Bottom: 100% Mathematically Synchronized */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/hero-section-bg.webp?v=2"
-        alt=""
-        decoding="async"
-        className="absolute inset-x-0 w-full object-cover object-center pointer-events-none opacity-70"
-        style={{
-          height: heroHeight > 0 ? `${heroHeight}px` : "100svh",
-          bottom: "100%",
-          transformOrigin: "bottom center",
-          transform: "scaleY(-1)",
-          imageRendering: "-webkit-optimize-contrast",
-          opacity: 0.7,
-        }}
-      />
-
-      {/* Smooth Dissolve into Light Theme Background (#f8fafc) */}
-      <div 
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: "linear-gradient(to bottom, rgba(248, 250, 252, 0.0) 0%, rgba(248, 250, 252, 0.25) 30%, rgba(248, 250, 252, 0.70) 65%, #f8fafc 100%)",
-        }}
-      />
-    </div>
-  </>
   );
 }

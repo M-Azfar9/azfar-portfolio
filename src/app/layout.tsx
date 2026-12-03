@@ -50,7 +50,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "Muhammad Azfar | AI Engineer & Flutter Developer",
   description:
-    "Portfolio of Muhammad Azfar — AI Engineer & Flutter Developer specializing in Generative AI, LangGraph, RAG, and production cross-platform mobile systems.",
+    "Portfolio of Muhammad Azfar, AI Engineer & Flutter Developer specializing in Generative AI, LangGraph, RAG, and production cross-platform mobile systems.",
 };
 
 export default function RootLayout({
