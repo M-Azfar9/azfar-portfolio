@@ -1092,9 +1092,17 @@ export default function ExperiencePhysicsBox() {
     container.addEventListener("pointerdown", onPointerDown);
     window.addEventListener("pointerup", onPointerUp);
 
-    // Physics & DOM Sync Loop
-    let rafId = 0;
+    // Physics & DOM Sync Loop (pauses cleanly when offscreen or tab-hidden)
+    let rafId: number | null = null;
+    let isBoxVisible = true;
+    let isTabVisible = !document.hidden;
+
     const tick = () => {
+      if (!isBoxVisible || !isTabVisible) {
+        rafId = null;
+        return;
+      }
+
       const now = performance.now();
 
       // Runaway BUG dodge behavior
@@ -1215,7 +1223,33 @@ export default function ExperiencePhysicsBox() {
 
       rafId = window.requestAnimationFrame(tick);
     };
-    rafId = window.requestAnimationFrame(tick);
+
+    const syncLoop = () => {
+      const shouldRun = isBoxVisible && isTabVisible;
+      if (shouldRun && rafId === null) {
+        rafId = window.requestAnimationFrame(tick);
+      } else if (!shouldRun && rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    const visibilityObserver = new IntersectionObserver(
+      ([entry]) => {
+        isBoxVisible = entry.isIntersecting;
+        syncLoop();
+      },
+      { threshold: 0.02 }
+    );
+    visibilityObserver.observe(container);
+
+    const onVisibilityChange = () => {
+      isTabVisible = !document.hidden;
+      syncLoop();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    syncLoop();
 
     // Scroll trigger: fire once when 35% visible
     const observer = new IntersectionObserver(
@@ -1285,11 +1319,13 @@ export default function ExperiencePhysicsBox() {
     resizeObserver.observe(container);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
       if (holdTimer) window.clearTimeout(holdTimer);
       if (resizeDebounce) window.clearTimeout(resizeDebounce);
       sim.timeouts.forEach((id) => window.clearTimeout(id));
       sim.timeouts = [];
+      visibilityObserver.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       observer.disconnect();
       resizeObserver.disconnect();
       container.removeEventListener("pointermove", onPointerMove);

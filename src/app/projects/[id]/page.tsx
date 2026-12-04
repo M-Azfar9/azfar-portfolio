@@ -1,6 +1,7 @@
 import React, { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { cacheLife } from "next/cache";
 import { Metadata } from "next";
 import { portfolioData } from "@/data/portfolioData";
 import { SkillIcon } from "@/components/ui/SkillIcon";
@@ -17,6 +18,16 @@ import {
 interface PageProps {
   params: Promise<{ id: string }>;
 }
+
+const CANVAS_TINTS = [
+  "bg-[#f6f3eb]",
+  "bg-[#e8edf2]",
+  "bg-[#ebf2ed]",
+  "bg-[#f3edf5]",
+  "bg-[#f5f2eb]",
+  "bg-[#e7eef4]",
+  "bg-[#edf3ee]",
+] as const;
 
 export async function generateStaticParams() {
   return portfolioData.projects.map((project) => ({
@@ -40,55 +51,55 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-async function ProjectDetailContent({ params }: PageProps) {
-  const { id } = await params;
+async function getCachedProjectContext(id: string) {
+  "use cache";
+  cacheLife("max");
+
   const projectIndex = portfolioData.projects.findIndex((p) => p.id === id);
+  if (projectIndex === -1) return null;
 
-  if (projectIndex === -1) {
-    notFound();
-  }
-
-  const project = portfolioData.projects[projectIndex];
   const allProjects = portfolioData.projects;
-
+  const project = allProjects[projectIndex];
   const prevProject =
     projectIndex > 0 ? allProjects[projectIndex - 1] : allProjects[allProjects.length - 1];
   const nextProject =
     projectIndex < allProjects.length - 1 ? allProjects[projectIndex + 1] : allProjects[0];
 
-  // Soft curated background tints matching ProjectsSection
-  const tints = [
-    "bg-[#f6f3eb]",
-    "bg-[#e8edf2]",
-    "bg-[#ebf2ed]",
-    "bg-[#f3edf5]",
-    "bg-[#f5f2eb]",
-    "bg-[#e7eef4]",
-    "bg-[#edf3ee]",
-  ];
-  const canvasBg = tints[projectIndex % tints.length];
+  return {
+    project,
+    prevProject,
+    nextProject,
+    canvasBg: CANVAS_TINTS[projectIndex % CANVAS_TINTS.length],
+  };
+}
+
+function ProjectDetailSkeleton() {
+  return (
+    <section className="w-full bg-[#FFFFFF] pt-28 sm:pt-32 pb-16 px-4 sm:px-8 lg:px-16 flex-1">
+      <div className="max-w-[1360px] mx-auto">
+        <div className="flex flex-col gap-4 max-w-4xl">
+          <div className="h-6 w-32 rounded-full bg-[#F3F3F1] border border-slate-200/80 animate-pulse" />
+          <div className="h-12 sm:h-14 w-3/4 rounded-2xl bg-[#F3F3F1] animate-pulse" />
+          <div className="h-6 w-2/3 rounded-xl bg-slate-100 animate-pulse" />
+        </div>
+        <div className="mt-8 sm:mt-10 w-full h-[250px] xs:h-[310px] sm:h-[430px] md:h-[520px] bg-[#F3F3F1] rounded-[24px] sm:rounded-[36px] border border-slate-200/80 animate-pulse" />
+      </div>
+    </section>
+  );
+}
+
+async function ProjectDetailContent({ params }: PageProps) {
+  const { id } = await params;
+  const context = await getCachedProjectContext(id);
+
+  if (!context) {
+    notFound();
+  }
+
+  const { project, prevProject, nextProject, canvasBg } = context;
 
   return (
-    <main className="relative min-h-screen w-full bg-[#FFFFFF] text-[#090d16] flex flex-col justify-between">
-      {/* Sticky Top Navbar matching Main Portfolio Theme */}
-      <header className="fixed top-0 inset-x-0 z-50 bg-[#f8fafc]/90 backdrop-blur-md pt-[env(safe-area-inset-top,0px)]">
-        <div className="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between text-[#090d16]">
-          <Link href="/" className="flex items-center cursor-pointer group shrink-0">
-            <span className="font-hero text-lg sm:text-xl tracking-[0.06em] text-[#090d16] font-bold group-hover:opacity-70 transition-opacity duration-200">
-              AZFAR
-            </span>
-          </Link>
-
-          <Link
-            href="/#projects"
-            className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#090d16] text-white hover:bg-neutral-800 font-inter text-xs font-semibold transition-colors duration-150 shadow-xs cursor-pointer"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Projects</span>
-          </Link>
-        </div>
-      </header>
-
+    <>
       {/* Band 1 (#FFFFFF): Project Hero Header & Visual Showcase */}
       <section className="w-full bg-[#FFFFFF] pt-28 sm:pt-32 pb-12 sm:pb-16 px-4 sm:px-8 lg:px-16">
         <div className="max-w-[1360px] mx-auto">
@@ -114,7 +125,7 @@ async function ProjectDetailContent({ params }: PageProps) {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#090d16] text-white hover:bg-neutral-800 font-inter font-semibold text-xs sm:text-sm transition-colors duration-150 shadow-xs cursor-pointer group"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#090d16] text-white [@media(hover:hover)_and_(pointer:fine)]:hover:bg-neutral-800 font-inter font-semibold text-xs sm:text-sm transition-colors duration-150 shadow-xs cursor-pointer group"
                   >
                     <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                       <path
@@ -124,7 +135,7 @@ async function ProjectDetailContent({ params }: PageProps) {
                       />
                     </svg>
                     <span>Explore on GitHub</span>
-                    <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="w-4 h-4 transition-transform duration-200 [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-0.5" />
                   </a>
                 )}
 
@@ -133,10 +144,10 @@ async function ProjectDetailContent({ params }: PageProps) {
                     href={project.huggingfaceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#090d16]/25 bg-white text-[#090d16] hover:bg-[#090d16] hover:text-white hover:border-[#090d16] font-inter font-semibold text-xs sm:text-sm transition-colors duration-150 cursor-pointer group"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#090d16]/25 bg-white text-[#090d16] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#090d16] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white [@media(hover:hover)_and_(pointer:fine)]:hover:border-[#090d16] font-inter font-semibold text-xs sm:text-sm transition-colors duration-150 cursor-pointer group"
                   >
                     <span>Weights &amp; GGUF on Hugging Face</span>
-                    <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="w-4 h-4 transition-transform duration-200 [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-0.5" />
                   </a>
                 )}
               </div>
@@ -153,7 +164,7 @@ async function ProjectDetailContent({ params }: PageProps) {
               alt={project.title}
               fetchPriority="high"
               decoding="sync"
-              className="w-full h-full object-contain rounded-2xl transition-transform duration-500 ease-out hover:scale-[1.01]"
+              className="w-full h-full object-contain rounded-2xl transition-transform duration-300 ease-out [@media(hover:hover)_and_(pointer:fine)]:hover:scale-[1.01]"
             />
           </div>
 
@@ -272,7 +283,7 @@ async function ProjectDetailContent({ params }: PageProps) {
                 {project.technologies.map((tech) => (
                   <div
                     key={tech}
-                    className="group inline-flex items-center gap-2.5 pl-2 pr-4 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-[0_2px_8px_-2px_rgba(15,23,42,0.04)] hover:border-[#090d16]/35 hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200"
+                    className="group inline-flex items-center gap-2.5 pl-2 pr-4 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-[0_2px_8px_-2px_rgba(15,23,42,0.04)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[#090d16]/35 [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5 transition-[border-color,transform] duration-150"
                   >
                     <SkillIcon name={tech} size="sm" />
                     <span className="text-xs sm:text-sm font-sans font-medium text-slate-800">
@@ -292,10 +303,10 @@ async function ProjectDetailContent({ params }: PageProps) {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#090d16]/25 bg-white text-[#090d16] hover:bg-[#090d16] hover:text-white hover:border-[#090d16] font-mono text-xs font-semibold transition-colors duration-150 cursor-pointer group"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#090d16]/25 bg-white text-[#090d16] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#090d16] [@media(hover:hover)_and_(pointer:fine)]:hover:text-white [@media(hover:hover)_and_(pointer:fine)]:hover:border-[#090d16] font-mono text-xs font-semibold transition-colors duration-150 cursor-pointer group"
                 >
                   <span>View Repository on GitHub</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-0.5 [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-0.5" />
                 </a>
               </div>
             )}
@@ -308,16 +319,17 @@ async function ProjectDetailContent({ params }: PageProps) {
         <div className="max-w-[1360px] mx-auto grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 border-t border-b border-slate-200/80">
           <Link
             href={`/projects/${prevProject.id}`}
-            className="group py-6 sm:pr-8 flex items-center gap-4 transition-colors"
+            prefetch={true}
+            className="group py-6 sm:pr-8 flex items-center gap-4 transition-colors active:scale-[0.99]"
           >
-            <div className="w-10 h-10 rounded-full bg-[#F3F3F1] border border-slate-200/90 flex items-center justify-center text-slate-700 group-hover:bg-[#090d16] group-hover:text-white group-hover:border-[#090d16] group-hover:-translate-x-1 transition-all shrink-0">
+            <div className="w-10 h-10 rounded-full bg-[#F3F3F1] border border-slate-200/90 flex items-center justify-center text-slate-700 [@media(hover:hover)_and_(pointer:fine)]:group-hover:bg-[#090d16] [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-white [@media(hover:hover)_and_(pointer:fine)]:group-hover:border-[#090d16] [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-x-1 transition-[background-color,color,border-color,transform] duration-150 shrink-0">
               <ChevronLeft className="w-5 h-5" />
             </div>
             <div className="min-w-0">
               <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-slate-400 block mb-0.5">
                 PREVIOUS PROJECT
               </span>
-              <span className="text-sm sm:text-base font-bold font-sora text-[#090d16] group-hover:text-slate-600 transition-colors line-clamp-1">
+              <span className="text-sm sm:text-base font-bold font-sora text-[#090d16] [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-slate-600 transition-colors line-clamp-1">
                 {prevProject.title}
               </span>
             </div>
@@ -325,33 +337,55 @@ async function ProjectDetailContent({ params }: PageProps) {
 
           <Link
             href={`/projects/${nextProject.id}`}
-            className="group py-6 sm:pl-8 flex items-center justify-between sm:justify-end gap-4 sm:text-right transition-colors"
+            prefetch={true}
+            className="group py-6 sm:pl-8 flex items-center justify-between sm:justify-end gap-4 sm:text-right transition-colors active:scale-[0.99]"
           >
             <div className="min-w-0">
               <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-slate-400 block mb-0.5">
                 NEXT PROJECT
               </span>
-              <span className="text-sm sm:text-base font-bold font-sora text-[#090d16] group-hover:text-slate-600 transition-colors line-clamp-1">
+              <span className="text-sm sm:text-base font-bold font-sora text-[#090d16] [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-slate-600 transition-colors line-clamp-1">
                 {nextProject.title}
               </span>
             </div>
-            <div className="w-10 h-10 rounded-full bg-[#F3F3F1] border border-slate-200/90 flex items-center justify-center text-slate-700 group-hover:bg-[#090d16] group-hover:text-white group-hover:border-[#090d16] group-hover:translate-x-1 transition-all shrink-0">
+            <div className="w-10 h-10 rounded-full bg-[#F3F3F1] border border-slate-200/90 flex items-center justify-center text-slate-700 [@media(hover:hover)_and_(pointer:fine)]:group-hover:bg-[#090d16] [@media(hover:hover)_and_(pointer:fine)]:group-hover:text-white [@media(hover:hover)_and_(pointer:fine)]:group-hover:border-[#090d16] [@media(hover:hover)_and_(pointer:fine)]:group-hover:translate-x-1 transition-[background-color,color,border-color,transform] duration-150 shrink-0">
               <ChevronRight className="w-5 h-5" />
             </div>
           </Link>
         </div>
       </section>
-
-      {/* Footer */}
-      <Footer />
-    </main>
+    </>
   );
 }
 
 export default function ProjectDetailPage({ params }: PageProps) {
   return (
-    <Suspense fallback={<div className="min-h-screen w-full bg-[#FFFFFF]" />}>
-      <ProjectDetailContent params={params} />
-    </Suspense>
+    <main className="relative min-h-screen w-full bg-[#FFFFFF] text-[#090d16] flex flex-col justify-between">
+      {/* Static App Shell Top Navbar */}
+      <header className="fixed top-0 inset-x-0 z-50 bg-[#F3F3F1]/90 backdrop-blur-md pt-[env(safe-area-inset-top,0px)] border-b border-slate-200/80">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-12 h-16 sm:h-[72px] flex items-center justify-between text-[#090d16]">
+          <Link href="/" prefetch={true} className="flex items-center cursor-pointer group shrink-0">
+            <span className="font-hero text-lg sm:text-xl tracking-[0.06em] text-[#090d16] font-bold [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-70 transition-opacity duration-150">
+              AZFAR
+            </span>
+          </Link>
+
+          <Link
+            href="/#projects"
+            prefetch={true}
+            className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#090d16] text-white [@media(hover:hover)_and_(pointer:fine)]:hover:bg-neutral-800 active:scale-[0.97] font-inter text-xs font-semibold transition-[background-color,transform] duration-150 cursor-pointer"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to Projects</span>
+          </Link>
+        </div>
+      </header>
+
+      <Suspense fallback={<ProjectDetailSkeleton />}>
+        <ProjectDetailContent params={params} />
+      </Suspense>
+
+      <Footer />
+    </main>
   );
 }

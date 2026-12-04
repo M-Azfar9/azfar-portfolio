@@ -1,8 +1,9 @@
 "use client";
 
-import React from "react";
-import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
+import React, { useEffect, useRef, useState } from "react";
+import Link, { useLinkStatus } from "next/link";
+import { useRouter } from "next/navigation";
+import { useInView, useReducedMotion } from "motion/react";
 import { SkillIcon } from "@/components/ui/SkillIcon";
 
 const MARQUEE_ROWS = [
@@ -32,28 +33,88 @@ const MARQUEE_ROWS = [
   },
 ];
 
+function SkillsButtonLabel() {
+  const { pending } = useLinkStatus();
+  return (
+    <span className="inline-flex items-center gap-2">
+      <span>{pending ? "Opening Tech Matrix" : "View All Tech Stacks"}</span>
+      {pending && (
+        <span
+          aria-hidden="true"
+          className="w-3.5 h-3.5 rounded-full border-2 border-white/40 border-t-white animate-spin"
+        />
+      )}
+    </span>
+  );
+}
+
 export default function SkillsSection() {
+  const router = useRouter();
+  const sectionRef = useRef<HTMLElement>(null);
   const shouldReduceMotion = Boolean(useReducedMotion());
+  const isInView = useInView(sectionRef, { amount: 0.05 });
+  const [isTabVisible, setIsTabVisible] = useState(true);
+  const prefetchedRef = useRef(false);
+
+  useEffect(() => {
+    const onVisibility = () => setIsTabVisible(!document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  const warmSkillsRoute = () => {
+    if (prefetchedRef.current) return;
+    prefetchedRef.current = true;
+    router.prefetch("/skills");
+  };
+
+  // Pre-warm /skills once #skills enters near viewport
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          warmSkillsRoute();
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "350px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const isMarqueePaused = !isInView || !isTabVisible || shouldReduceMotion;
 
   return (
     <section
       id="skills"
-      className="w-full bg-[#F3F3F1] py-16 sm:py-24 lg:py-32 px-4 sm:px-8 lg:px-16 relative z-20"
+      ref={sectionRef}
+      className={`w-full bg-[#F3F3F1] py-16 sm:py-24 lg:py-32 px-4 sm:px-8 lg:px-16 relative z-20 ${
+        isMarqueePaused ? "skills-paused" : ""
+      }`}
     >
       <div className="max-w-[1360px] mx-auto">
-      <style>{`
-        .skills-wall:hover .skills-marquee-track {
-          animation-play-state: paused !important;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .skills-marquee-track {
-            animation: none !important;
+        <style>{`
+          @media (hover: hover) and (pointer: fine) {
+            .skills-wall:hover .skills-marquee-track {
+              animation-play-state: paused !important;
+            }
           }
-        }
-      `}</style>
+          .skills-paused .skills-marquee-track {
+            animation-play-state: paused !important;
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .skills-marquee-track {
+              animation: none !important;
+            }
+          }
+        `}</style>
 
-      {/* Editorial 2-Column Split Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        {/* Editorial 2-Column Split Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left: 4-Row Staggered Icon Marquee Wall */}
           <div className="lg:col-span-7 skills-wall relative overflow-hidden marquee-mask py-2">
             <div className="flex flex-col gap-3.5 sm:gap-4">
@@ -75,7 +136,7 @@ export default function SkillsSection() {
                         <div
                           key={`${skill}-${idx}`}
                           title={skill}
-                          className="group/tile w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white border border-slate-200/80 shadow-[0_4px_14px_-4px_rgba(15,23,42,0.06)] flex items-center justify-center shrink-0 transition-transform duration-200 hover:-translate-y-0.5 hover:border-slate-300"
+                          className="group/tile w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white border border-slate-200/80 shadow-[0_4px_14px_-4px_rgba(15,23,42,0.06)] flex items-center justify-center shrink-0 transition-[transform,border-color] duration-200 [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5 [@media(hover:hover)_and_(pointer:fine)]:hover:border-slate-300"
                         >
                           <SkillIcon name={skill} />
                         </div>
@@ -87,7 +148,7 @@ export default function SkillsSection() {
             </div>
           </div>
 
-          {/* Right: Editorial Heading, Description & Action Pills */}
+          {/* Right: Editorial Heading, Description & Action Pill */}
           <div className="lg:col-span-5 flex flex-col items-start text-left">
             <span className="text-xs font-mono font-semibold tracking-[0.14em] text-slate-600 uppercase mb-3">
               Technical Architecture Matrix
@@ -103,19 +164,16 @@ export default function SkillsSection() {
 
             {/* Action Pill -> Navigates to dedicated /skills page */}
             <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-start gap-3 mt-7 w-full sm:w-auto">
-              <motion.div
-                whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
-                whileTap={{ scale: 0.96 }}
-                transition={{ type: "spring", stiffness: 400, damping: 24 }}
-                className="w-full sm:w-auto"
+              <Link
+                href="/skills"
+                prefetch={true}
+                onMouseEnter={warmSkillsRoute}
+                onFocus={warmSkillsRoute}
+                onTouchStart={warmSkillsRoute}
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#090d16] text-white [@media(hover:hover)_and_(pointer:fine)]:hover:bg-neutral-800 active:scale-[0.97] font-inter font-semibold text-xs sm:text-sm transition-[background-color,transform] duration-150 shadow-sm cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#090d16]"
               >
-                <Link
-                  href="/skills"
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#090d16] text-white hover:bg-neutral-800 font-inter font-semibold text-xs sm:text-sm transition-colors duration-150 shadow-sm cursor-pointer"
-                >
-                  <span>View All Tech Stacks</span>
-                </Link>
-              </motion.div>
+                <SkillsButtonLabel />
+              </Link>
             </div>
           </div>
         </div>

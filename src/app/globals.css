@@ -3,7 +3,7 @@
 @font-face {
   font-family: 'Deltha';
   src: url('/fonts/Deltha.otf') format('opentype'),
-       url('/fonts/Deltha.ttf') format('truetype');
+    url('/fonts/Deltha.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -61,7 +61,11 @@ body {
   image-rendering: -webkit-optimize-contrast;
 }
 
-button, a, input, select, textarea {
+button,
+a,
+input,
+select,
+textarea {
   touch-action: manipulation;
 }
 
@@ -69,10 +73,13 @@ button, a, input, select, textarea {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 /* Hide scrollbar for IE, Edge and Firefox */
 .no-scrollbar {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
 }
 
 /* Bento Card Design System */
@@ -164,7 +171,7 @@ button, a, input, select, textarea {
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.75);
-  box-shadow: 
+  box-shadow:
     0 10px 30px -5px rgba(15, 23, 42, 0.05),
     0 2px 8px -2px rgba(15, 23, 42, 0.02);
   color: #000000;
@@ -243,6 +250,7 @@ button, a, input, select, textarea {
     transform: translateY(110%);
     opacity: 0;
   }
+
   100% {
     transform: translateY(0%);
     opacity: 1;
@@ -254,10 +262,13 @@ button, a, input, select, textarea {
 }
 
 @keyframes heroGlow {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0.4;
     transform: scale(1);
   }
+
   50% {
     opacity: 0.7;
     transform: scale(1.05);
@@ -269,9 +280,12 @@ button, a, input, select, textarea {
 }
 
 @keyframes floatSlow {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0px) rotate(0deg);
   }
+
   50% {
     transform: translateY(-8px) rotate(1deg);
   }
@@ -286,6 +300,7 @@ button, a, input, select, textarea {
   0% {
     transform: translateX(0%);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -295,6 +310,7 @@ button, a, input, select, textarea {
   0% {
     transform: translateX(-50%);
   }
+
   100% {
     transform: translateX(0%);
   }
@@ -305,3 +321,62 @@ button, a, input, select, textarea {
   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
 }
 
+/* Hero Capability Pill Aurora / Mesh Gradient */
+.hero-aurora-pill {
+  background: linear-gradient(132deg, #08343f 0%, #0e5f6c 54%, #0b4652 100%);
+}
+
+@keyframes auroraDriftPrimary {
+
+  0%,
+  100% {
+    transform: translate3d(-6%, -8%, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(10%, 6%, 0) scale(1.08);
+  }
+}
+
+@keyframes auroraDriftSecondary {
+
+  0%,
+  100% {
+    transform: translate3d(6%, 8%, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(-10%, -6%, 0) scale(1.06);
+  }
+}
+
+.aurora-lobe-primary {
+  background: radial-gradient(ellipse 72% 95% at 18% 22%,
+      rgba(26, 198, 200, 0.78) 0%,
+      rgba(26, 198, 200, 0.28) 46%,
+      transparent 76%);
+  animation: auroraDriftPrimary 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.aurora-lobe-secondary {
+  background: radial-gradient(ellipse 76% 90% at 86% 84%,
+      rgba(26, 198, 200, 0.62) 0%,
+      rgba(14, 95, 108, 0.42) 48%,
+      transparent 80%);
+  animation: auroraDriftSecondary 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.aurora-paused {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .aurora-lobe-primary,
+  .aurora-lobe-secondary {
+    animation: none !important;
+    transform: none !important;
+  }
+}

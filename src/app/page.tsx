@@ -9,7 +9,7 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen w-full text-[#090d16] bg-[#f8fafc]">
+    <main className="relative min-h-screen w-full text-[#090d16] bg-[#F3F3F1]">
       <QuantumNavbar />
       <QuantumHero />
       <AboutSection />

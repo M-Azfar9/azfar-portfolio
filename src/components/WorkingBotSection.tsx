@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import React, { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence, useInView, useReducedMotion } from "motion/react";
 
 interface WorkflowStage {
   id: string;
@@ -116,29 +116,38 @@ function MonochromeText({ text }: { text: string }) {
 export default function WorkingBotSection() {
   const [stageIndex, setStageIndex] = useState(0);
   const [phase, setPhase] = useState<TypingPhase>("thought");
-  const [isHovered, setIsHovered] = useState(false);
   const [thoughtCount, setThoughtCount] = useState(0);
   const [terminalCount, setTerminalCount] = useState(0);
+  const [isTabVisible, setIsTabVisible] = useState(true);
+  const rootRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = Boolean(useReducedMotion());
+  const isInView = useInView(rootRef, { amount: 0.1 });
 
+  useEffect(() => {
+    const onVisibility = () => setIsTabVisible(!document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  const isOffscreenPaused = !isInView || !isTabVisible;
   const currentStage = WORKFLOW_STAGES[stageIndex];
   const fullTerminalStr = currentStage.terminalLines.join("\n");
   const fullThoughtStr = currentStage.thoughtText;
 
   // Reduced-motion fallback: cycle stages (full text derived during render)
   useEffect(() => {
-    if (!shouldReduceMotion || isHovered) return;
+    if (!shouldReduceMotion || isOffscreenPaused) return;
 
     const timer = window.setInterval(() => {
       setStageIndex((prev) => (prev + 1) % WORKFLOW_STAGES.length);
     }, REDUCED_MOTION_STAGE_MS);
 
     return () => window.clearInterval(timer);
-  }, [shouldReduceMotion, isHovered]);
+  }, [shouldReduceMotion, isOffscreenPaused]);
 
   // Sequential 1-at-a-time state machine: Mind card -> Terminal card -> Next stage
   useEffect(() => {
-    if (shouldReduceMotion || isHovered) return;
+    if (shouldReduceMotion || isOffscreenPaused) return;
 
     if (phase === "thought") {
       const timer = window.setInterval(() => {
@@ -184,7 +193,7 @@ export default function WorkingBotSection() {
       }, PAUSE_BEFORE_NEXT_STAGE_MS);
       return () => window.clearTimeout(timer);
     }
-  }, [phase, shouldReduceMotion, isHovered, fullThoughtStr.length, fullTerminalStr.length]);
+  }, [phase, shouldReduceMotion, isOffscreenPaused, fullThoughtStr.length, fullTerminalStr.length]);
 
   const streamedThought = shouldReduceMotion
     ? fullThoughtStr
@@ -192,16 +201,15 @@ export default function WorkingBotSection() {
   const streamedTerminal = shouldReduceMotion
     ? fullTerminalStr
     : fullTerminalStr.slice(0, terminalCount);
-  const isTypingThought = !shouldReduceMotion && !isHovered && phase === "thought";
-  const isTypingTerminal = !shouldReduceMotion && !isHovered && phase === "terminal";
+  const isTypingThought = !shouldReduceMotion && !isOffscreenPaused && phase === "thought";
+  const isTypingTerminal = !shouldReduceMotion && !isOffscreenPaused && phase === "terminal";
   const showThought = shouldReduceMotion || thoughtCount > 0;
   const showTerminal = shouldReduceMotion || terminalCount > 0;
 
   return (
     <div
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className={`w-full bg-transparent relative ${isHovered ? "wb-paused" : ""}`}
+      ref={rootRef}
+      className={`w-full bg-transparent relative ${isOffscreenPaused ? "wb-offscreen" : ""}`}
     >
       <style>{`
         @keyframes screenScanPulse {
@@ -236,10 +244,10 @@ export default function WorkingBotSection() {
         .wb-cursor {
           animation: cursorBlink 0.9s steps(1, end) infinite;
         }
-        .wb-paused .wb-screen-flicker,
-        .wb-paused .wb-screen-scan,
-        .wb-paused .wb-spark-dot,
-        .wb-paused .wb-cursor {
+        .wb-offscreen .wb-screen-flicker,
+        .wb-offscreen .wb-screen-scan,
+        .wb-offscreen .wb-spark-dot,
+        .wb-offscreen .wb-cursor {
           animation-play-state: paused !important;
         }
         @media (prefers-reduced-motion: reduce) {

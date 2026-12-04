@@ -18,8 +18,8 @@ export interface InteractiveDarkCardProps {
 }
 
 /**
- * Interactive dark-inverting Bento card with 3D spring tilt and a live
- * cursor-tracking glass spotlight (zero React re-renders on pointer move).
+ * Interactive dark-inverting Bento card with hover-only 3D spring tilt
+ * and cursor-tracking glass spotlight (zero idle GPU overlays).
  */
 export function InteractiveDarkCard({
   id,
@@ -87,45 +87,46 @@ export function InteractiveDarkCard({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={
-        shouldReduceMotion
+        shouldReduceMotion || !isHovered
           ? undefined
           : {
               rotateX,
               rotateY,
               transformPerspective: 1100,
-              transformStyle: "preserve-3d",
             }
       }
       animate={shouldReduceMotion ? undefined : { y: isHovered ? -4 : 0 }}
-      transition={{ type: "spring", stiffness: 300, damping: 24 }}
-      className={`group relative overflow-hidden rounded-3xl border border-slate-200 bg-white/95 backdrop-blur-xl p-5 sm:p-8 flex flex-col justify-between shadow-[0_4px_20px_-2px_rgba(15,23,42,0.06)] transition-[border-color,box-shadow,background-color] duration-300 hover:bg-[#090d16] hover:border-neutral-800 hover:shadow-[0_28px_56px_-14px_rgba(0,0,0,0.38)] ${className}`}
+      transition={{ type: "spring", stiffness: 320, damping: 24 }}
+      className={`group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-5 sm:p-8 flex flex-col justify-between shadow-[0_4px_20px_-2px_rgba(15,23,42,0.06)] transition-[border-color,box-shadow,background-color,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#090d16] [@media(hover:hover)_and_(pointer:fine)]:hover:border-neutral-800 [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-[0_24px_48px_-14px_rgba(0,0,0,0.32)] active:scale-[0.985] ${className}`}
     >
-      {/* Live cursor spotlight */}
-      <motion.div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none z-0 rounded-[inherit]"
-        initial={false}
-        animate={{ opacity: isHovered ? 1 : 0 }}
-        transition={{ duration: 0.28, ease: "easeOut" }}
-        style={{ background: spotlightBg }}
-      />
+      {/* Live cursor spotlight mounted only on fine-pointer hover */}
+      {isHovered && (
+        <>
+          <motion.div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none z-0 rounded-[inherit]"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            style={{ background: spotlightBg }}
+          />
+          <motion.div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none z-0 rounded-[inherit] p-[1px]"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            style={{
+              background: borderGlowBg,
+              WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+              WebkitMaskComposite: "xor",
+              maskComposite: "exclude",
+            }}
+          />
+        </>
+      )}
 
-      {/* Illuminated border sheen near cursor */}
-      <motion.div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none z-0 rounded-[inherit] p-[1px]"
-        initial={false}
-        animate={{ opacity: isHovered ? 1 : 0 }}
-        transition={{ duration: 0.25, ease: "easeOut" }}
-        style={{
-          background: borderGlowBg,
-          WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
-          WebkitMaskComposite: "xor",
-          maskComposite: "exclude",
-        }}
-      />
-
-      {/* Card content elevated above the black & spotlight layers */}
+      {/* Card content */}
       <div className="relative z-10 w-full h-full flex flex-col justify-between">
         {children}
       </div>
